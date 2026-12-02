@@ -1,0 +1,11 @@
+# 原始数据与大型中间文件不入库
+*.npy
+*.npy.*
+all_features.csv
+extra_feats.csv
+style_scores_v*.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
