@@ -112,7 +112,11 @@ def main():
         evals.append((name, len(y), res["loo_calligrapher"], res["loo_script"], res["within_script"]))
         print(f"  {name}: n={len(y)} 留书家{res['loo_calligrapher']:.3f} 留书体{res['loo_script']:.3f} 书体内{res['within_script']:.3f}")
 
+    # 字形：直接测量外框宽高比。先按 1%/99% 缩尾再标准化——
+    # 极端值（最大 10.18，中位 0.93）会把分值拉到 ±27，破坏可比性。
     asp = np.array([float(b.get("ink_aspect", 0) or 0) for b in base])
+    lo, hi = np.percentile(asp, [1, 99])
+    asp = np.clip(asp, lo, hi)
     scores["字形"] = (asp - asp.mean()) / (asp.std() + 1e-9)
 
     names = [s[0] for s in SPECS] + ["字形"]
