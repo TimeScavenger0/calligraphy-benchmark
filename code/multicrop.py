@@ -8,13 +8,15 @@ from torchvision import models, transforms
 from PIL import Image
 
 torch.set_num_threads(max(1, os.cpu_count() or 4))
-ROOT=r"D:\数据集"
+ROOT=os.environ.get("HCSU_ROOT", r"D:\数据集")
 rows=list(csv.DictReader(open(os.path.join(ROOT,"hcsu","all_features.csv"),encoding="utf-8-sig")))
 print("样本", len(rows), flush=True)
 t0=time.time()
 m=models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
 m.fc=torch.nn.Identity(); m.eval()
-print(f"模型就绪 {time.time()-t0:.0f}s", flush=True)
+DEV="cuda" if torch.cuda.is_available() else "cpu"
+m=m.to(DEV)
+print(f"模型就绪 {time.time()-t0:.0f}s  设备 {DEV}", flush=True)
 tf=transforms.Compose([transforms.Grayscale(num_output_channels=3),
     transforms.Resize((224,224)), transforms.ToTensor(),
     transforms.Normalize([0.485,0.456,0.406],[0.229,0.224,0.225])])
@@ -39,9 +41,9 @@ with torch.no_grad():
         for yy in pos:
             for xx in pos:
                 batch.append(tf(im.crop((xx,yy,xx+cs,yy+cs))))
-        B=torch.stack(batch)                       # 9 x 3 x 224 x 224
-        v=m(B).numpy()                             # 9 x 512
-        full=m(tf(im).unsqueeze(0)).squeeze(0).numpy()
+        B=torch.stack(batch).to(DEV)               # 9 x 3 x 224 x 224
+        v=m(B).cpu().numpy()                       # 9 x 512
+        full=m(tf(im).unsqueeze(0).to(DEV)).squeeze(0).cpu().numpy()
         feats.append(np.concatenate([v.mean(0), v.max(0), full]))
         keys.append((r["work_id"], r["file"]))
         if (i+1)%500==0: print(f"  {i+1}  {time.time()-t0:.0f}s", flush=True)
