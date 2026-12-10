@@ -1,0 +1,426 @@
+% CalligraphyBench -- ACM Web Conference 2027, Resource Track
+% build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%
+% 投稿前三处必须替换（源码里都带 TODO 标记）：
+%   1. 作者块：\author / \affiliation / \email，投稿非匿名，必须写真实姓名与单位
+%   2. \acmConference：会期与实际城市（现为占位 2027 / City, Country）
+%   3. 可用性一节的 DOI：Zenodo 归档后把 DOI 填进第七节第一段
+% 另：全文上限四页含参考文献，编译后若溢出，优先删 3.1 节「目标用户有三类」
+% 那一段，其次删 5.5 节字形离群点的细节数字。
+\documentclass[sigconf,screen,review]{acmart}
+
+\usepackage{booktabs}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\acmConference[WWW '27]{The Web Conference 2027 (formerly WWW)}{May 10--14, 2027}{Dublin, Ireland}
+\acmYear{2027}
+\copyrightyear{2027}
+\acmBooktitle{Companion Proceedings of The Web Conference 2027 (WWW '27 Companion)}
+
+\begin{document}
+
+\title{CalligraphyBench: A Reliability-Gated Benchmark for Which Chinese
+Calligraphy Style Terms Are Computable}
+
+\author{Yihai Sun}
+\affiliation{%
+  \institution{East China University of Science and Technology}
+  \city{Shanghai}
+  \country{China}}
+\email{TODO-email-1@ecust.edu.cn}
+
+\author{Aoxiang Zhou}
+\affiliation{%
+  \institution{East China University of Science and Technology}
+  \city{Shanghai}
+  \country{China}}
+\email{TODO-email-2@ecust.edu.cn}
+
+% 利益冲突（Fangli Ying 为本 track 主席之一）不在正文申报，
+% 于 OpenReview 提交时的 COI 字段填写，由另外两位主席处理本稿。
+\author{Fangli Ying}
+\affiliation{%
+  \institution{East China University of Science and Technology}
+  \city{Shanghai}
+  \country{China}}
+\email{TODO-email-3@ecust.edu.cn}
+
+\renewcommand{\shortauthors}{Sun et al.}
+
+\begin{abstract}
+Calligraphy criticism describes brushwork with a compact, stable vocabulary: a
+stroke turns squarely or roundly, sits light or heavy, ends with a returned or
+a pointed tip. Digital collections and CJK font pipelines increasingly consume
+those words as if their meaning were settled, yet no public resource reports
+whether a given term can actually be used as a label. We argue that a style
+term qualifies only if three separable conditions hold---trained readers agree
+on it, the judgement tracks the character rather than the script it belongs to,
+and it is recoverable from the image with the writer hidden---and we release a
+character-level resource that measures all three on the same characters.
+CalligraphyBench builds on 6,818 calligraphic characters by 49 calligraphers in
+five scripts; 1,064 of them carry 4,381 hand judgements gathered in four rounds,
+80 re-annotated blind by the same reader and 80 annotated independently by a
+second. Every term is evaluated
+under leave-one-calligrapher, leave-one-script and within-script protocols. Of
+ten terms, three survive every protocol (Weight .796, Density .715, Spread .693),
+three are readable only inside a script and collapse when the script is held out
+(Linkage .693, Tilt .623, Turn .618), two are weak, and two failed outright and
+are released as documented failures. Agreement and
+computability dissociate to the point of inversion: across the seven evaluated
+terms the ranking by inter-annotator agreement is exactly the reverse of the
+ranking by within-script AUC, which falsifies the convenient assumption that a
+term humans agree on is a term a model can read. An
+instrument-level change, not more annotation, rescued one term from .545 to .848.
+\end{abstract}
+
+\keywords{calligraphy, dataset, annotation reliability, benchmark,
+measurability, style attributes, cultural heritage}
+
+\maketitle
+
+\section{Introduction}
+
+Chinese calligraphy is written about in a shared evaluative vocabulary. A
+character is square-turned or round-turned, heavy or light, connected or broken;
+its tip is concealed or exposed. These words are not decorative. Archives index
+by them, teachers grade with them, and generative font pipelines now need them as
+conditioning signal: a pipeline that must produce a whole typeface in one hand
+needs per-character style constraints, not one sentence about a calligrapher.
+
+Two things are missing before the vocabulary can carry that weight. The first is
+granularity. HCSU~\cite{yao2026hcsu} is the largest historical calligraphy
+resource to date---39,307 characters---but only 7,020 of them are annotated, and
+its annotations are directory-level: one expert description is shared by every
+character in a calligrapher--script folder, so 7,020 records hold 78 distinct
+label values, a 90-fold redundancy. MCCD~\cite{zhao2025mccd} does annotate per
+character, but with provenance categories---script, dynasty, calligrapher---which
+name where a character came from, not how it was written. Neither provides
+per-character judgements about brushwork.
+
+The second gap is less visible and, we think, more consequential. A style term is
+treated as a property of the image, but it is really a claim that can fail in
+three independent ways. Readers may not agree on it, however well their
+instrument is written. It may describe the genre rather than the character---in
+our corpus the term turn is square-turned in 87\% of standard-script characters
+and 0\% of seal-script ones, so a model that predicts it well may only be
+recognising the script. Or it may simply not be decodable from a 256$\times$256
+raster at all. A dataset that reports accuracy under one protocol cannot
+distinguish these failures, and a consumer cannot tell a usable label from a
+worn-out one.
+
+CalligraphyBench annotates 1,064 characters with eight brushwork terms, in four
+rounds of targeted annotation, and evaluates every term under three protocols. The
+results are mixed in a useful way: three of eight terms survive every protocol,
+three are readable only inside a script, two never settle, and two failed
+outright---documented, because the failures are the part a re-user needs.
+
+\smallskip
+\noindent\textbf{Contributions.}
+(i) A per-character annotation of eight brushwork terms over 1,064 characters of
+a 6,818-character multi-calligrapher corpus---4,381 judgements, expanded in four
+rounds---with an instrument detailed enough for a third party to reproduce a
+label.
+(ii) Two independent reliability probes---blind re-annotation of 80 characters by
+the same reader, and annotation of the same 80 by a second reader---reported as
+Gwet's AC1 rather than kappa, with bootstrap intervals.
+(iii) A three-protocol computability benchmark, and the finding that within-script
+evaluation is mandatory: the two looser protocols overstate attribute quality by
+up to 0.31.
+(iv) A measurability map for the vocabulary, and quantitatively attributed
+negative results, including one term retired after three annotation rounds and one
+label replaced by direct measurement.
+(v) The full release: labels, per-character scores for all 6,818 characters,
+calligrapher-isolated splits, instrument, and scripts that regenerate every number
+in this paper.
+(vi) A comparison of eleven model configurations under the same split, which shows
+that capacity, not depth, is what the label budget buys.
+
+\section{Related Work}
+
+\paragraph{Calligraphy datasets.}
+HCSU~\cite{yao2026hcsu} contributes scale and historical provenance; its style
+descriptions are per work, not per character. MCCD~\cite{zhao2025mccd} shifts to
+character-level labels but targets categorical provenance attributes, where a
+label is a lookup in a catalog rather than a judgement about ink. Benchmarks of this kind
+share one omission: they report recognition accuracy rather than the reliability of
+the categories themselves, so a model can be shown to predict a term while the term
+remains unmeasurable.
+
+\paragraph{Attribute leakage and the bottleneck.}
+We need per-character style scores that do not smuggle in the writer's or the
+script's identity. Adversarial removal is the standard instrument and the evidence
+for it is poor: Elazar and Goldberg~\cite{elazar2018adversarial} recover protected
+attributes from representations that were adversarially scrubbed. We compress
+instead, following the information bottleneck view~\cite{tishby2015deep}: the
+1536-d crop representation is reduced to 32 dimensions by PCA before any probe is
+fitted---a blunt instrument, but a transparent one.
+
+\paragraph{Agreement coefficients.}
+We report Gwet's AC1 alongside raw agreement and Cohen's kappa. Kappa is
+severely depressed when one class is rare---the norm here, since only 17\% of
+characters end in an exposed tip---and the AC1/kappa divergence under skewed
+marginals is documented~\cite{wongpakaran2013kappa}. Both ship with the release;
+decisions here rest on AC1.
+
+\section{The Resource}
+
+\subsection{Corpus and provenance}
+Images come from HCSU~\cite{yao2026hcsu} (CC BY-NC 4.0) at their native
+256$\times$256 and are not re-cropped, so stroke width in the corpus is roughly 11
+pixels---an important and, as Section~\ref{sec:computable} shows, limiting fact.
+The working set is the 6,818-character corpus: 49 calligraphers, each
+represented by 2 to 180 characters (median 178), across five scripts (running
+2,242, cursive 1,708, standard 1,799, clerical 712, seal 357). Calligrapher
+coverage is therefore uneven in the tail; every figure reported below is an
+average over held-out calligraphers, never the performance of a single hand.
+
+Intended users are three: glyph and font pipelines that need per-character style
+constraints instead of a work-level description; cultural-heritage archives that
+want to index by brushwork and not only by calligrapher and date; and dataset
+builders, who need a reliability report before reusing style labels.
+
+\subsection{Attributes and instrument}
+Ten terms are annotated as binary judgements with a third, explicit
+indistinguishable option: Turn, Weight, Linkage, Density, Exposure, Tilt, Spread,
+Ending, Form and Staccato. The escape option matters. Between 0.4\% and 3.5\% of
+judgements use it depending on the term; those cases are excluded from scoring
+but retained in the agreement computation, because a judgement that something
+cannot be judged is itself information about the instrument. A separate
+stroke-level layer adds one record per character (220 characters) naming the most
+prominent stroke and its attribute.
+
+The instrument is a written rule document defining each term with exemplars and
+boundary cases, and we regard it as the primary contribution: where it was
+ambiguous, agreement collapsed; where it was sharpened, agreement recovered
+(Section~\ref{sec:negative}).
+
+With 80 double-labelled characters the 95\% bootstrap interval on AC1 is roughly
+$\pm$0.15 wide, so only large contrasts in Table~\ref{tab:map} should be read as
+differences between terms; the release ships the intervals and the script that
+recomputes them.
+
+Annotation was per character, with calligrapher and script hidden, roughly two
+seconds per item. Two probes measure reliability. \emph{Reproducibility}: 80
+characters were re-labelled by the same reader after blinding and shuffling.
+\emph{Transmissibility}: a second reader independently labelled the same 80
+characters after reading the instrument. Both are reported below.
+
+The judgements are released as one long table (one row per character and term)
+rather than as the batch files they were collected in: 4,381 rows over 1,064
+characters, 15.6\% of the corpus. Coverage is deliberately uneven, ranging from
+365 characters for Ending to 688 for Linkage, and no character carries all eight
+terms; a multi-attribute user must mask per term rather than inner-join, which
+would collapse the table to a few hundred rows.
+
+\subsection{Splits}
+The corpus is split by calligrapher with no overlap: 39 calligraphers (5,296
+characters) for training, 5 (715) for validation, 5 (807) for testing. Random
+splitting is the default in this literature and it is wrong here: with several
+characters per calligrapher and 180 for the largest, a random split places the
+same hand on both sides and the model learns the hand. All numbers below use the
+calligrapher-isolated split.
+
+\section{What Is Computable}
+\label{sec:computable}
+
+\subsection{Three protocols}
+We evaluate every term under three protocols of increasing strictness.
+\emph{LOCO} (leave-one-calligrapher) holds out calligraphers and asks whether the
+judgement generalises to an unseen hand. \emph{LOSO} (leave-one-script) holds out a
+whole script and asks whether it generalises across genres. \emph{WS}
+(within-script) trains and tests inside a script and asks the question a user
+actually asks: among two standard-script characters, which is heavier? The
+difference $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates how much of a term
+is script identity rather than brushwork.
+
+All figures are areas under the ROC curve (AUC), orientation-corrected per
+evaluation as $\max(\mathrm{AUC}, 1-\mathrm{AUC})$: the sign convention of a linear
+probe is arbitrary, and in three of the eight terms exactly one script scores below
+chance before correction (worst .396, Ending on cursive script). Both the corrected
+and the raw tables ship with the release.
+
+\subsection{Features and probe}
+Each image yields 20 geometric descriptors, a 512-d HOG and a 1536-d crop
+representation from a pre-trained ResNet18 (3$\times$3 crop pooling). The crop
+representation is reduced to 32 principal components (63\% of variance) and a
+linear probe is fitted on top. The probe is the instrument, not the ceiling, and we tested that rather than
+assumed it: eleven alternatives under the same split and one shared recipe. Capacity
+separates them, not depth. ResNet18 with layer4 unfrozen carries 8.4 M parameters
+for 810 training images, reaches 0.782 on the held-out calligraphers against the
+probe's 0.793, and bottoms out at the second epoch; four models under 1.5 M reach
+0.803--0.825, and pseudo-label self-training helps neither teacher. Table~\ref{tab:map}
+therefore reports the probe, the conservative instrument, while the shipped scores
+come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status and confidence.
+
+\subsection{Results}
+Table~\ref{tab:map} gives the map. Three outcomes appear, and they are not
+points on a single scale.
+
+\emph{Computable and transportable}: Weight (.796 WS), Density (.715) and Spread
+(.693), each with $\Delta \le .034$. These terms mean the same thing across
+scripts and can serve as conditioning knobs.
+
+\emph{Computable only inside a script}: Linkage (.693 WS), Tilt (.623) and Turn
+(.618). All three hold up when the script is fixed and lose .17 to .26 when it is
+held out. Linkage is the clearest case, and the one the label expansion moved: 148
+additional cursive and running-script characters raised its within-script AUC by
+.12 to .693 while its leave-one-script value stayed at .519, because connectivity
+is largely what distinguishes one script from another. Turn's positive rate runs
+from 87\% in standard script to 0\% in seal script. Reporting only the
+leave-one-calligrapher protocol would have advertised .783, .739 and .804 for the
+three.
+
+\emph{Weak}: Ending (.596) and Exposure (.582) are decodable in the sense of being
+above chance, but not at a level we would call a measurement. Exposure has the
+\emph{highest} agreement in the corpus and is among the least computable terms we
+have---the inversion in its purest form.
+
+That inversion is the paper's main negative finding. Across the seven evaluated
+terms for which both quantities exist, agreement and within-script AUC are
+related so tightly that the ranking inverts: Spearman $-1.00$, Pearson $-0.96$,
+$n=7$. We do not claim a law from seven terms measured on 80 double-labelled items,
+but a perfect rank inversion is enough to reject the
+assumption that inter-annotator agreement can stand in for computability. The
+two quantities measure different things: a reader can agree on whether a stroke
+is pointed because the answer is locally inspectable and conventional, whereas
+decoding it from an 11-pixel stroke tip through a 32-d bottleneck requires the
+signal to survive compression, and often it does not.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrrrrrrl}
+\toprule
+Attribute & $n$ & AC1 & LOCO & LOSO & WS & $\Delta$ & Reading \\
+\midrule
+Weight   & 527 & .515 & .911 & .891 & \textbf{.796} & .020 & computable \\
+Density  & 493 & .582 & .822 & .806 & \textbf{.715} & .016 & computable \\
+Spread   & 673 & .640 & .758 & .724 & \textbf{.693} & .034 & computable \\
+Linkage  & 688 & .696 & .783 & .519 & .693 & .264 & within script only \\
+Tilt     & 533 & .714 & .739 & .553 & .623 & .186 & within script only \\
+Turn     & 540 & .759 & .804 & .638 & .618 & .166 & within script only \\
+Ending   & 365 & --   & .795 & .669 & .596 & .126 & weak \\
+Exposure & 562 & .848 & .780 & .709 & .582 & .071 & weak \\
+Form     & 492 & .460 & --   & --   & --   & --   & label abandoned \\
+Staccato & 220 & .300 & --   & --   & --   & --   & retired \\
+\bottomrule
+\end{tabular}
+\caption{The measurability map. $n$ is the number of annotated characters for
+that term (undecidable cases excluded). LOCO/LOSO/WS are AUCs
+under leave-one-calligrapher, leave-one-script and within-script protocols
+(orientation-corrected, Sec.~\ref{sec:computable}); $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates script dependence.
+AC1 is the most recent two-reader measurement on 80 double-labelled
+characters under the final wording of each instrument; it is absent for Ending,
+which was annotated after the double-labelled probe closed. Form is measured
+directly as a winsorised width/height ratio, so probe AUCs do not apply to it.}
+\label{tab:map}
+\end{table*}
+
+\section{Negative Results and Instrument Lessons}
+\label{sec:negative}
+
+Four of the ten terms gave trouble, each in a different way. We report them as
+findings because they are the part a re-user cannot recover from a leaderboard.
+
+\paragraph{Staccato: retired after three rounds.}
+Staccato was annotated in three rounds with two revisions of the boundary rule.
+The final round reached only AC1 .300 (raw 65.0\%, kappa .303), the lowest in the
+corpus, and the label was uncorrelated with measured stroke-width variation. We
+retire it as a quantitative label and keep the annotations as a descriptive field,
+so that the negative evidence stays inspectable. The general lesson: three rounds
+of annotation effort did not move an unreliable term, which is what one would
+expect if the term denotes something readers cannot localise.
+
+\paragraph{Ending: a replacement term that worked immediately.}
+Staccato was replaced by Ending (returned versus pointed tip), a boundary a reader
+can point at rather than debate, and the same annotator labelled the whole batch in
+one pass. We report no AC1 for it: the batch was annotated after the double-labelled
+probe closed, and a reliability figure we cannot recompute is worse than none. The
+instrument lesson rests on the tie-breaking rule that moved Exposure by 0.30, not
+on this term.
+
+\paragraph{Form: a label with a default bucket is not a choice.}
+Form was annotated in three classes (square, elongated, flat). Square is the
+unmarked category and absorbed 79\% of judgements (390/495); agreement was 61.2\%
+raw, AC1 .460. We concluded the three-way task was not a judgement at all and
+replaced it with direct measurement: a width/height ratio, winsorised at the 1st
+and 99th percentile because the raw distribution carries 28 outliers reaching 10.18
+against a median of 0.93. Users get a number instead of a dubious class.
+
+\paragraph{Exposure: one rule, 0.30 of AC1.}
+Exposure began at AC1 .545. Adding a single tie-breaking rule---judge the longest
+stroke, not the average impression---raised it to .848. We record the size of this
+jump because instrument revisions are usually described as housekeeping while they
+are, in fact, the main lever.
+
+\paragraph{A count that was wrong.}
+Ending was first reported with 356 rows, which was the arithmetic sum of two label
+batches before removing undecidable cases and duplicates. The true unique count is
+346. We keep the correction visible in the release because a resource whose sample
+sizes are informal cannot be audited.
+
+\section{Ethical Use of Data}
+\label{sec:ethics}
+
+\paragraph{Provenance and licence.}
+All images derive from HCSU~\cite{yao2026hcsu}, published under CC BY-NC 4.0. We
+claim no rights over them. Derived annotations, scores and the instrument are
+released under the same CC BY-NC 4.0 terms to avoid any conflict with upstream;
+code is MIT. Attribution to HCSU is required of every user and is stated as a
+condition of use rather than a request.
+
+\paragraph{Redistribution.}
+The release ships labels, per-character scores, a manifest mapping each row to its
+HCSU source path, and a script that rebuilds the corpus. The annotated crops
+travel with the labels under the upstream CC BY-NC 4.0 terms, so that a reviewer or
+a re-user can inspect a judgement against the ink it describes. We read the upstream
+dataset card rather than assuming it: HCSU licenses its images and
+dataset-derived visual assets for non-commercial use with attribution and adds no
+further restriction, which is what makes redistributing a labelled subset
+permissible. The full 6,818-image corpus is deliberately not mirrored, because the
+release should not become a competing copy of an upstream resource.
+
+\paragraph{People.}
+The corpus contains no human-subject data, no faces, no living individuals and no
+personal information: the subjects are historical calligraphers and their published
+works. Annotation was performed by two people on published images; no consent
+procedure applies.
+
+\paragraph{Bias.}
+The corpus inherits HCSU's bias toward canonical literati calligraphy, skewed
+toward male, pre-modern figures, with a long tail of sparse calligraphers. Our
+labels encode one reader's judgements, not a universal standard; the agreement
+figures are published so a user can weigh them. Terms marked "within script only"
+in Table~\ref{tab:map} should not be used across scripts, and the release says so
+at the point of use.
+
+\paragraph{Misuse.}
+The resource must not be used to attribute works to individual calligraphers or to
+generate forgeries; the non-commercial upstream licence bounds the latter, and the
+documentation names the former as prohibited rather than merely discouraged. No
+synthetic or LLM-generated annotations are present; every label is human.
+
+\section{Availability and Maintenance}
+
+Code, labels, scores, splits, the instrument and the datasheet are at
+\url{https://github.com/TimeScavenger0/calligraphy-benchmark}, and the same release
+is archived with a DOI. Given the two derived feature files
+that ship in the archive, \texttt{python code/eval\_axes.py} regenerates
+Table~\ref{tab:map} in seconds using only numpy. The step that assembles geometric
+descriptors and HOG into the feature table is documented rather than shipped, so
+re-users should take that table from the archive.
+
+The maintenance plan is versioned and public. The roadmap fixes what is missing
+rather than implying completeness: a reliability probe for Ending, whose AC1 is
+currently absent; repair of the Form instrument if a categorical version is ever
+wanted; a masking helper for the long label table; and tightening the stroke-level
+criteria, where long and square-turned track measurement well but thick and thin do
+not (29\% and 17\%). Changes are recorded
+as versioned notes, never silently.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

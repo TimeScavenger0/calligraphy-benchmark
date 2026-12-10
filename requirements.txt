@@ -1,0 +1,10 @@
+# CalligraphyBench 运行依赖
+# 默认路径（复现表 1）只需要 numpy 和三个派生文件，见 README「复现」。
+numpy>=1.24
+scipy>=1.10
+pillow>=10.0
+
+# 可选：只有需要重新计算 1536 维裁块特征（stage multicrop）时才装。
+# 装上会拉入约 200MB，评估阶段用不到它。
+# torch>=2.0
+# torchvision>=0.15

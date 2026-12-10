@@ -1,0 +1,258 @@
+{
+  "dataset": "calligraphy-benchmark",
+  "version": "v0.9",
+  "generated_from": "data/labels_master.csv",
+  "rows": 4381,
+  "images": 1064,
+  "key": [
+    "work_id",
+    "file",
+    "axis"
+  ],
+  "blank_means": "未标注：该图没有在这一轮里标过这条轴，不是否定判断",
+  "undecidable": "原始标注里的「难辨」：判据不足以支持该轴。只在四份原始批次里出现，不进 labels_master",
+  "axes": [
+    {
+      "axis": "折转",
+      "desc": "方折 vs 圆转",
+      "positive": "方折",
+      "raw_source": "axes_labels.csv",
+      "n": 540,
+      "n_pos": 217,
+      "n_neg": 323,
+      "values": {
+        "方折": 217,
+        "圆转": 323
+      },
+      "by_split": {
+        "train": 409,
+        "val": 54,
+        "test_unseen": 77
+      },
+      "sources": {
+        "base:axes_labels.csv": 524,
+        "expansion:round1": 16
+      }
+    },
+    {
+      "axis": "轻重",
+      "desc": "厚重 vs 轻灵",
+      "positive": "厚重",
+      "raw_source": "axes_labels.csv",
+      "n": 527,
+      "n_pos": 326,
+      "n_neg": 201,
+      "values": {
+        "轻灵": 201,
+        "厚重": 326
+      },
+      "by_split": {
+        "train": 399,
+        "val": 51,
+        "test_unseen": 77
+      },
+      "sources": {
+        "base:axes_labels.csv": 527
+      }
+    },
+    {
+      "axis": "连绵",
+      "desc": "连绵 vs 断笔",
+      "positive": "连绵",
+      "raw_source": "axes_labels.csv",
+      "n": 688,
+      "n_pos": 283,
+      "n_neg": 405,
+      "values": {
+        "断笔": 405,
+        "连绵": 283
+      },
+      "by_split": {
+        "train": 514,
+        "val": 72,
+        "test_unseen": 102
+      },
+      "sources": {
+        "base:axes_labels.csv": 540,
+        "expansion:round2": 69,
+        "expansion:round3": 69,
+        "expansion:round1": 10
+      }
+    },
+    {
+      "axis": "疏密",
+      "desc": "紧密 vs 疏朗",
+      "positive": "紧密",
+      "raw_source": "axes_labels6.csv",
+      "n": 493,
+      "n_pos": 273,
+      "n_neg": 220,
+      "values": {
+        "疏朗": 220,
+        "紧密": 273
+      },
+      "by_split": {
+        "train": 378,
+        "val": 47,
+        "test_unseen": 68
+      },
+      "sources": {
+        "base:axes_labels6.csv": 493
+      }
+    },
+    {
+      "axis": "藏露",
+      "desc": "藏锋 vs 露锋",
+      "positive": "藏锋",
+      "raw_source": "axes_labels6.csv",
+      "n": 562,
+      "n_pos": 445,
+      "n_neg": 117,
+      "values": {
+        "藏锋": 445,
+        "露锋": 117
+      },
+      "by_split": {
+        "train": 438,
+        "val": 50,
+        "test_unseen": 74
+      },
+      "sources": {
+        "base:axes_labels6.csv": 492,
+        "round4:targeted": 60,
+        "expansion:round1": 10
+      }
+    },
+    {
+      "axis": "欹正",
+      "desc": "欹侧 vs 平正",
+      "positive": "欹侧",
+      "raw_source": "form_labels.csv",
+      "n": 533,
+      "n_pos": 127,
+      "n_neg": 406,
+      "values": {
+        "平正": 406,
+        "欹侧": 127
+      },
+      "by_split": {
+        "train": 410,
+        "val": 50,
+        "test_unseen": 73
+      },
+      "sources": {
+        "round4:recheck_qizheng_172_result.csv": 172,
+        "round4:precheck_qizheng_result.csv": 20,
+        "base:form_labels.csv": 321,
+        "expansion:round1": 20
+      }
+    },
+    {
+      "axis": "收放",
+      "desc": "外拓 vs 内敛",
+      "positive": "外拓",
+      "raw_source": "form_labels.csv",
+      "n": 673,
+      "n_pos": 198,
+      "n_neg": 475,
+      "values": {
+        "外拓": 198,
+        "内敛": 475
+      },
+      "by_split": {
+        "train": 516,
+        "val": 65,
+        "test_unseen": 92
+      },
+      "sources": {
+        "expansion:round3": 80,
+        "base:form_labels.csv": 493,
+        "expansion:round1": 20,
+        "expansion:round2": 80
+      }
+    },
+    {
+      "axis": "收笔",
+      "desc": "出锋 vs 回锋",
+      "positive": "出锋",
+      "raw_source": "end_axis_346.csv",
+      "n": 365,
+      "n_pos": 64,
+      "n_neg": 301,
+      "values": {
+        "回锋": 301,
+        "出锋": 64
+      },
+      "by_split": {
+        "train": 265,
+        "val": 39,
+        "test_unseen": 61
+      },
+      "sources": {
+        "base:end_axis_346.csv": 346,
+        "expansion:round1": 19
+      }
+    }
+  ],
+  "not_axes": {
+    "字形": "用缩尾后的宽高比直接测量，不是分类标签",
+    "顿挫": "三轮后退役，保留为描述性字段，不进量化统计",
+    "中宫": "与疏密高度相关（+0.31 至 +0.67），已并入疏密，仅留痕"
+  },
+  "files": {
+    "axes_labels.csv": {
+      "role": "原始标注批次一（折转/轻重/连绵），含「难辨」，留痕用"
+    },
+    "axes_labels6.csv": {
+      "role": "原始标注批次二（疏密/难辨顿挫/藏露），含「难辨」，留痕用"
+    },
+    "form_labels.csv": {
+      "role": "原始标注批次三（字形/中宫/欹正/收放），含「难辨」，留痕用"
+    },
+    "end_axis_346.csv": {
+      "role": "原始标注批次四（收笔），留痕用"
+    },
+    "labels_master.csv": {
+      "role": "权威标注表：八轴长表，一行一图一词，含 y 与 split；建模用这一份"
+    },
+    "expansion_labels_400.csv": {
+      "role": "四轮定向扩充的原始记录"
+    },
+    "relabel_blind_80.csv": {
+      "role": "同一读者隐去书家书体后的盲测重标"
+    },
+    "stroke_level_220.csv": {
+      "role": "笔画级标注：每字最突出的一笔及其属性"
+    },
+    "splits.csv": {
+      "role": "按书家隔离的三方划分"
+    },
+    "predicted_scores_6818_v9.csv": {
+      "role": "全库分值·线性探针版（岭回归判别值，方向不敏感，仅对照）"
+    },
+    "predicted_scores_6818_v10.csv": {
+      "role": "全库分值·MobileNetV3 版（sigmoid 概率，方向固定，推荐）"
+    },
+    "full_library_hierarchy.csv": {
+      "role": "层级表：朝代→书家→书体→逐字各轴取值 + 来源 + 置信度"
+    },
+    "full_library_hierarchy.xlsx": {
+      "role": "同上，Excel 版，供人工浏览"
+    },
+    "v9_eval.csv": {
+      "role": "三协议评估·round4 标注之前（n 与主表不同，仅存档）"
+    },
+    "eval_axes.csv": {
+      "role": "三协议评估·以主表为准，论文表 1 用这一份"
+    },
+    "ac1_ci.csv": {
+      "role": "两读者 Gwet AC1 与自助法区间"
+    }
+  },
+  "undecidable_counts_by_file": {
+    "axes_labels.csv": 36,
+    "axes_labels6.csv": 5,
+    "form_labels.csv": 11,
+    "end_axis_346.csv": 0
+  }
+}

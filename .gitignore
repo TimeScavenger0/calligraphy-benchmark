@@ -5,6 +5,8 @@ all_features.csv
 extra_feats.csv
 style_scores_v*.csv
 data/predicted_scores_6818_v8.csv
+repro_out/
+data/_backup_*/
 data/v8_eval.csv
 __pycache__/
 *.pyc
