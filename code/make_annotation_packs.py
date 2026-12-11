@@ -28,10 +28,18 @@ NOTE = """【任务说明】
    双击 run.bat（需要这台电脑装了 Python 和 Pillow；没装就先装 Python，然后 pip install pillow）。
 
 二、怎么判断
-   窗口上方写着这一步判的是哪条轴，比如「收笔」，图下面是两个选项：
-     按 1  → 出锋
-     按 2  → 回锋
-     按 3  → 这张我看不准（不要勉强选）
+   这一包里有八条轴的字，窗口下方会把当前这张的两个选项写出来：
+
+     折转   1 方折   2 圆转
+     轻重   1 厚重   2 轻灵
+     连绵   1 连绵   2 断笔
+     疏密   1 紧密   2 疏朗
+     藏露   1 藏锋   2 露锋
+     欹正   1 欹侧   2 平正
+     收放   1 外拓   2 内敛
+     收笔   1 出锋   2 回锋
+
+   按 1 取前一个，按 2 取后一个，按 3 表示这张判不了（不要勉强选）。
    判完自动跳到下一张。按 Backspace 可以退回上一张改；按 Esc 退出，进度已经存好了，
    下次双击 run.bat 会接着标剩下的。
 
@@ -49,6 +57,68 @@ NOTE = """【任务说明】
 """
 
 
+NOTE_RELIABILITY = """【这是一项信度研究，请先读这段】
+
+我们想知道：同一份判断标准，交到不同人手里，能不能得出同样的结论。所以你的每一票都是
+独立证据——没有"标准答案"可以对照，也不需要猜别人会怎么选。
+
+你手里这批图，之前已经有人标过；但你看不到他们的答案，也不应该去看。
+请务必独立完成：
+
+  · 不要和任何人讨论这些图；
+  · 不要问另一位参与标注的人（他手里是同一批图的另一个包）；
+  · 不要上网查这个字、这件碑帖，或查书写者是谁。
+
+一旦互相交流，这批数据就作废了，之前所有人的功夫都白费。这一点比标得"准"更重要。
+
+【怎么开始】
+
+   双击 run.bat（需要这台电脑装了 Python 和 Pillow；没装的话先装 Python，再 pip install pillow）。
+
+【每张判哪一对，看窗口下方】
+
+   这一包里有八条轴的字，窗口下方会把当前这张的两个选项写出来：
+
+     折转   1 方折   2 圆转
+     轻重   1 厚重   2 轻灵
+     连绵   1 连绵   2 断笔
+     疏密   1 紧密   2 疏朗
+     藏露   1 藏锋   2 露锋
+     欹正   1 欹侧   2 平正
+     收放   1 外拓   2 内敛
+     收笔   1 出锋   2 回锋
+
+   按 1 取前一个，按 2 取后一个，按 3 表示这张判不了。
+
+   判完自动跳下一张。Backspace 退回上一张；Esc 退出，进度已保存，下次双击接着标。
+
+【判不准怎么办】
+
+   按 3。这不是失败——"这个词在某些字上判不了"，恰好是我们要测的东西之一。
+   但别滥用：如果只是字复杂、看得费劲，还是给出你的判断；
+   只有当你确实说不出这一笔是出锋还是回锋、再看也说不清，才按 3。
+
+【图片为什么叫 0001.png】
+
+   故意改名、故意不显示书家与朝代。这个任务只判这一笔的写法，不管它是谁写的。
+   看到了书家名，人会被"这是王羲之"带偏，结论就不干净了。
+
+【时间】
+
+   120 张，大约 15 到 20 分钟。可以分几次标，进度不会丢。
+   建议一次不超过 40 张：疲劳会让判断系统地变粗，比标得慢更伤数据。
+
+【标完之后】
+
+   把 result_C.csv（或 result_D.csv，看你包里是哪个）原样发回，不要改内容、不要删图。
+   如果中途换了电脑，把已经生成的 result 文件一起带过去，程序会接着往下标。
+
+【隐私】
+
+   这些图只用于本项研究，不对外发布；结果文件里只有编号和你的判断，没有别的信息。
+"""
+
+
 def find_img(wid, fil):
     for c in ("tie", "bei"):
         p = os.path.join(IMG_ROOT, c, wid, fil)
@@ -57,7 +127,7 @@ def find_img(wid, fil):
     return None
 
 
-def build_pack(name, items, rater, axis_note):
+def build_pack(name, items, rater, note):
     d = os.path.join(DIST, name)
     if os.path.isdir(d):
         shutil.rmtree(d)
@@ -84,7 +154,7 @@ def build_pack(name, items, rater, axis_note):
                 "if errorlevel 1 (echo. & echo 运行失败：请确认已安装 Python 与 Pillow（pip install pillow）)\r\n"
                 "pause\r\n" % (rater, rater))
     with open(os.path.join(d, "说明.txt"), "w", encoding="utf-8") as f:
-        f.write(NOTE)
+        f.write(note)
     os.makedirs(KEYS, exist_ok=True)
     with open(os.path.join(KEYS, name + ".csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["order", "axis", "image", "work_id", "file", "script", "calligrapher"])
@@ -125,11 +195,11 @@ def main():
         r["calligrapher"] = r.get("calligrapher") or h.get("calligrapher", "")
     # 扩量：对半切
     e1, e2 = split_half(exp)
-    build_pack("P1_扩量_A", e1, "A", "扩量")
-    build_pack("P2_扩量_B", e2, "B", "扩量")
+    build_pack("P1_扩量_A", e1, "A", NOTE)
+    build_pack("P2_扩量_B", e2, "B", NOTE)
     # 一致性：同一批，两个包
-    build_pack("P3_一致性_C", dbl, "C", "一致性")
-    build_pack("P4_一致性_D", dbl, "D", "一致性")
+    build_pack("P3_一致性_C", dbl, "C", NOTE_RELIABILITY)
+    build_pack("P4_一致性_D", dbl, "D", NOTE_RELIABILITY)
     print("\n包都在 %s，密钥在 %s" % (DIST, KEYS))
     print("扩量两包合计 %d 条，一致性两包含同一批 %d 条（这是设计如此）。" % (len(e1) + len(e2), len(dbl)))
 
