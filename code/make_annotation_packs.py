@@ -119,6 +119,106 @@ NOTE_RELIABILITY = """【这是一项信度研究，请先读这段】
 """
 
 
+GUIDE = """# 快速上手：从解压到交回
+
+整个流程只有四步：解压 → 装 Python（一次）→ 双击 run.bat → 把 result 文件发回。
+
+## 0. 先看一眼工作量
+
+- 扩量包（编号 A / B）：约 200 张，20 到 30 分钟。
+- 一致性包（编号 C / D）：120 张，15 到 20 分钟。
+
+都可以分几次做，进度不会丢。
+
+## 1. 解压
+
+右键压缩包 → 解压到当前文件夹（Windows 11 叫「全部解压缩」）。
+
+**不要直接在压缩包里双击 run.bat**，那样程序找不到图片。
+
+解压完打开文件夹，应该看到五个东西平铺在一起：
+
+    images/      图片
+    plan.csv     清单
+    annotate.py  程序
+    run.bat      启动用
+    说明.txt     判断规则（先读这个）
+
+## 2. 装 Python（整台电脑只需一次）
+
+如果这台电脑已经装过 Python，跳到第 3 步。
+
+1. 打开 python.org，下载 Windows 版安装包。
+2. 安装第一屏**一定要勾上 "Add python.exe to PATH"**，再点 Install Now。
+3. 装完按 Win+R，输入 cmd 回车，在黑窗口里打：
+
+       pip install pillow
+
+   回车，等它跑完。
+
+如果提示 pip 不认识，改打：
+
+    python -m pip install pillow
+
+## 3. 开始标注
+
+双击 run.bat。会同时出现两个窗口：一个黑底命令行窗口（别关，它在后台）、一个标注窗口。
+
+标注窗口从上到下是：第几张 / 共几张、当前判哪条轴、图片、当前这张的两个选项。
+
+## 4. 按键
+
+    1      选第一个选项
+    2      选第二个选项
+    3      这张判不了
+    Backspace   退回上一张重判
+    Esc         退出（进度自动保存）
+
+窗口下方写着当前这张的两个选项具体是什么（比如"1 = 厚重  2 = 轻灵"），
+八条轴各自对应哪两项，见 说明.txt 里的对照表。
+
+## 5. 中途停下
+
+按 Esc，或直接关窗口都行，已经标好的不会丢。
+
+下次回到同一个文件夹再双击 run.bat，会自动跳过标过的，接着标剩下的。
+
+## 6. 标完之后
+
+文件夹里会多出一个 result_你的编号.csv。
+
+把这个文件原样发回就行：不要改名、不要用 Excel 打开再保存、不要删图。
+
+## 7. 常见问题
+
+**黑窗口一闪就没了。**
+没装 Python，或者装的时候没勾 "Add python.exe to PATH"。重装一次，勾上。
+
+**提示 No module named PIL。**
+回到命令行打 pip install pillow。
+
+**窗口出来了，但图片是空的或者红叉。**
+解压不完整。把整个压缩包重新解压一次，不要在压缩包里直接运行。
+
+**说明.txt 打开是乱码。**
+用浏览器或 VS Code 打开；或者记事本里"另存为"，编码选 UTF-8。
+
+**标错了想改。**
+刚按错：立刻按 Backspace 退回重判。
+已经退出后发现错：把 result_你的编号.csv 删掉，重新双击 run.bat 从头标（十几分钟），
+或者标完直接告诉我哪几条要改，我来处理。
+
+**换电脑继续。**
+把整个文件夹（包含已生成的 result 文件）拷过去，双击 run.bat 就会接着标。
+
+## 8. 请不要做的事
+
+- 不要改 plan.csv，不要改图片文件名。
+- 不要把自己的包转给别人，也不要去看别人的包。
+- 一致性包（C / D）尤其注意：不要与另一位参与者交流，否则这批数据作废。
+"""
+
+
 def find_img(wid, fil):
     for c in ("tie", "bei"):
         p = os.path.join(IMG_ROOT, c, wid, fil)
@@ -155,6 +255,8 @@ def build_pack(name, items, rater, note):
                 "pause\r\n" % (rater, rater))
     with open(os.path.join(d, "说明.txt"), "w", encoding="utf-8") as f:
         f.write(note)
+    with open(os.path.join(d, "快速上手.md"), "w", encoding="utf-8") as f:
+        f.write(GUIDE)
     os.makedirs(KEYS, exist_ok=True)
     with open(os.path.join(KEYS, name + ".csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["order", "axis", "image", "work_id", "file", "script", "calligrapher"])
