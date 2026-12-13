@@ -177,10 +177,10 @@ average over held-out calligraphers, never the performance of a single hand.
 Intended users are three: glyph and font pipelines that need per-character style
 constraints instead of a work-level description; cultural-heritage archives that
 want to index by brushwork and not only by calligrapher and date; and dataset
-builders, who need a reliability report before reusing style labels. Getting this wrong is concrete: the top decile of Linkage is 71\% cursive
-against a 25\% base rate, and Turn's is 60\% standard against 26\%---conditioning on
-these scores is, to a first approximation, conditioning on the script. We did not
-train a generator, so what a decoder makes of that is untested.
+builders, who need a reliability report before reusing style labels. Getting this wrong is concrete: script explains over half of Linkage's score
+variance and a third of Ending's (Table~\ref{tab:script}), so conditioning on these
+scores is conditioning on the script. We did not train a generator, so what a decoder
+makes of that is untested.
 
 \subsection{Attributes and instrument}
 Ten terms are annotated as binary judgements with a third, explicit
@@ -292,6 +292,32 @@ never compared across scripts. Exposure is a difference of a few pixels at the
 stroke terminus: we ruled out stroke width as the cause and have no better account,
 so it should not be used as a label at all.
 
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrl}
+\toprule
+Term & $\eta^2$ & Top decile & Bottom decile \\
+\midrule
+  Linkage  & 0.538 & curs. 71, run. 28 & cleri. 54, std. 30 \\
+  Exposure & 0.497 & cleri. 60, seal 28 & curs. 54, run. 43 \\
+  Turn     & 0.448 & std. 60, cleri. 29 & curs. 58, run. 23 \\
+  Ending   & 0.405 & curs. 72, run. 25 & cleri. 60, std. 20 \\
+  Tilt     & 0.317 & curs. 63, run. 28 & cleri. 45, std. 30 \\
+  Spread   & 0.148 & curs. 58, run. 23 & std. 44, run. 25 \\
+  Weight   & 0.088 & cleri. 35, run. 28 & curs. 36, run. 27 \\
+  Density  & 0.059 & run. 42, cleri. 21 & curs. 47, run. 20 \\
+\bottomrule
+\end{tabular}
+\caption{How much of each score is script. $\eta^2$ is the fraction of score variance
+explained by script; the last two columns name the two most frequent scripts in the
+top and bottom decile, as a percentage of that decile (curs.\ cursive, run.\ running,
+std.\ standard, cleri.\ clerical, seal; corpus base rates 33, 26, 25, 10 and 5).}
+\label{tab:script}
+\end{table}
+
+
 That inversion is the paper's main negative finding. Across the seven terms with
 both quantities, the rankings nearly invert (Spearman $-0.96$, Pearson $-0.94$,
 $n=7$). We do not claim a law from seven terms and 80 double-labelled items, but a
@@ -337,27 +363,21 @@ Four of the ten terms gave trouble, each in a different way. We report them as
 findings because they are the part a re-user cannot recover from a leaderboard.
 
 \paragraph{Staccato: retired after three rounds.}
-Staccato was annotated in three rounds with two revisions of the boundary rule.
-The final round reached only AC1 .300 (raw 65.0\%, kappa .303), the lowest in the
-corpus, and the label was uncorrelated with measured stroke-width variation. We
-retire it as a quantitative label and keep the annotations as a descriptive field,
-so that the negative evidence stays inspectable. Three rounds did not move a term
-readers cannot localise.
+Three rounds and two boundary revisions left Staccato at AC1 .300 (raw 65.0\%,
+kappa .303), the lowest in the corpus, and uncorrelated with measured stroke width.
+We retire it as a label and keep the annotations as a descriptive field, so the
+negative evidence stays inspectable.
 
 \paragraph{Ending: a replacement term that worked immediately.}
-Staccato was replaced by Ending (returned versus pointed tip), a boundary a reader
-can point at rather than debate, and the same annotator labelled the whole batch in
-one pass. We report no AC1 for it: the batch was annotated after the double-labelled
-probe closed, and a reliability figure we cannot recompute is worse than none. The
-instrument lesson rests on the tie-breaking rule that moved Exposure by 0.30, not
-on this term.
+Ending (returned versus pointed tip) replaced it---a boundary a reader can point at
+rather than debate, labelled in one pass. We report no AC1: the batch postdates the
+double-labelled probe, and a figure we cannot recompute is worse than none.
 
 \paragraph{Form: a label with a default bucket is not a choice.}
-Form was annotated in three classes (square, elongated, flat). Square is the
-unmarked category and absorbed 79\% of judgements (390/495); agreement was 61.2\%
-raw, AC1 .460. We concluded the three-way task was not a judgement at all and
-replaced it with direct measurement: a width/height ratio, winsorised at the 1st
-and 99th percentile because the raw distribution carries 28 outliers. Users get a number instead of a dubious class.
+Form was annotated in three classes (square, elongated, flat); the unmarked one
+absorbed 79\% of judgements (390/495), agreement 61.2\% raw, AC1 .460. The three-way
+task was not a judgement, so we replaced it with a winsorised width/height ratio:
+a number instead of a dubious class.
 
 \paragraph{Exposure: one rule, 0.30 of AC1.}
 Exposure began at AC1 .545. Adding a single tie-breaking rule---judge the longest
@@ -384,23 +404,19 @@ non-commercial use with attribution and adds no further restriction. The full
 6,818-image corpus is deliberately not mirrored.
 
 \paragraph{People.}
-The corpus contains no human-subject data, no faces, no living individuals and no
-personal information: the subjects are historical calligraphers and their published
-works. Annotation was performed by two people on published images; no consent
-procedure applies.
+No human-subject data, no faces, no living individuals: the subjects are historical
+calligraphers and their published works, so no consent procedure applies.
 
 \paragraph{Bias.}
-The corpus inherits HCSU's bias toward canonical literati calligraphy, skewed
-toward male, pre-modern figures, with a long tail of sparse calligraphers. Our
-labels encode one reader's judgements, not a universal standard; the agreement
-figures are published so a user can weigh them. Terms marked "within script only"
-in Table~\ref{tab:map} should not be used across scripts, and the release says so
-at the point of use.
+The corpus inherits HCSU's bias toward canonical literati calligraphy and
+pre-modern male figures, with a long tail of sparse calligraphers. Labels encode one
+reader's judgements, not a universal standard; the agreement figures are published
+so a user can weigh them, and terms marked within script only are flagged at the
+point of use.
 
 \paragraph{Misuse.}
-The resource must not be used to attribute works to individual calligraphers or to
-generate forgeries; the upstream licence bounds the latter and the documentation
-prohibits the former. Every label is human; none is synthetic or LLM-generated.
+It must not be used to attribute works to individual calligraphers or to generate
+forgeries. Every label is human.
 
 \section{Availability and Maintenance}
 
