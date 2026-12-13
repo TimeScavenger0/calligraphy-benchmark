@@ -252,8 +252,7 @@ probe's 0.793, and bottoms out at the second epoch; four models under 1.5 M reac
 therefore reports the probe, the conservative instrument, while the shipped scores
 come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status and confidence.
 The per-axis ordering is not uniform: the probe leads on Tilt (.717 against .630)
-and Weight (.902 against .884), so the larger model is the default, not the answer
-everywhere. We also tested whether 11-pixel strokes are the limit by splitting each
+and Weight (.902 against .884), so the larger model is a default, not the answer. We also tested whether 11-pixel strokes are the limit by splitting each
 axis into stroke-width terciles: the within-script AUC does not fall on the thin
 third (Weight .892/.780/.832, Ending .801/.813/.695), so resolution is not
 what makes the weak terms weak.
@@ -284,8 +283,9 @@ agreement in the corpus.
 Why the classes fall where they do is partly answerable, and taken together the table
 is a decision procedure rather than a leaderboard. Weight, Density and Spread are
 local, low-level measurements---ink mass and spacing---whose meaning does not change
-with genre, which is what $\Delta \le .034$ records; they can serve as per-character
-conditioning knobs and be compared across scripts. Linkage, Turn and Tilt are
+with genre: script explains .06 to .09 of their score variance, against .45 to
+.54 for Linkage and Turn. They can serve as per-character conditioning knobs and be
+compared across scripts. Linkage, Turn and Tilt are
 locally visible too, but what they index is largely the genre itself (87\% against
 0\%, $\Delta \ge .19$); they can be used as context inside a known script and
 never compared across scripts. Exposure is a difference of a few pixels at the
