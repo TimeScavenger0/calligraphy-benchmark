@@ -58,7 +58,7 @@ agree on it, the judgement tracks the character rather than its script, and it i
 recoverable with the writer hidden---and release a character-level resource that
 measures all three on the same characters.
 CalligraphyBench builds on 6,818 calligraphic characters by 49 calligraphers in
-five scripts; 1,064 of them carry 4,761 hand judgements gathered over successive rounds,
+five scripts; 1,312 of them carry 4,761 hand judgements gathered over successive rounds,
 80 re-annotated blind by the same reader and 80 annotated independently by a
 second. Every term is evaluated
 under leave-one-calligrapher, leave-one-script and within-script protocols. Of
@@ -105,14 +105,14 @@ decodable from a 256$\times$256 raster at all. Reporting accuracy under one prot
 cannot tell these apart, so a consumer cannot distinguish a usable label from a
 worn-out one.
 
-CalligraphyBench annotates 1,064 characters with eight brushwork terms and evaluates
+CalligraphyBench annotates 1,312 characters with eight brushwork terms and evaluates
 every term under three protocols. Three survive every protocol, three are readable
 only inside a script, one sits in between, one is weak, and two failed outright---documented,
 because the failures are the part a re-user needs.
 
 \smallskip
 \noindent\textbf{Contributions.}
-(i) A per-character annotation of eight brushwork terms over 1,064 characters of a
+(i) A per-character annotation of eight brushwork terms over 1,312 characters of a
 6,818-character corpus---4,761 judgements---with an instrument detailed enough for a
 third party to reproduce a label.
 (ii) Two reliability probes (blind re-annotation of 80 characters by the same reader
@@ -199,8 +199,8 @@ characters were re-labelled by the same reader after blinding and shuffling.
 characters after reading the instrument. Both are reported below.
 
 The judgements are released as one long table (one row per character and term)
-rather than as the batch files they were collected in: 4,761 rows over 1,064
-characters, 15.6\% of the corpus. Coverage is deliberately uneven, ranging from
+rather than as the batch files they were collected in: 4,761 rows over 1,312
+characters, 19.2\% of the corpus. Coverage is deliberately uneven, ranging from
 365 characters for Ending to 688 for Linkage, and no character carries all eight
 terms; a multi-attribute user must mask per term rather than inner-join, which
 would collapse the table to a few hundred rows.
@@ -371,7 +371,7 @@ forgeries. Every label is human.
 Code, labels, scores, splits, the instrument and the datasheet
 \cite{gebru2018datasheets} are at
 \url{https://github.com/TimeScavenger0/calligraphy-benchmark}, archived with a DOI.
-The archive holds the 1,064 annotated crops, \texttt{labels\_master.csv} (4,761 rows
+The archive holds the 1,312 annotated crops, \texttt{labels\_master.csv} (4,761 rows
 over axis, work\_id, file, y, value, source, split, script, carrier, calligrapher),
 the score tables and the CSVs behind Table~\ref{tab:map};
 provenance follows the data-statement form \cite{bender2018data} and open gaps are

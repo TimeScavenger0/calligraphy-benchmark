@@ -2,8 +2,8 @@
   "dataset": "calligraphy-benchmark",
   "version": "v0.9",
   "generated_from": "data/labels_master.csv",
-  "rows": 4381,
-  "images": 1064,
+  "rows": 4761,
+  "images": 1312,
   "key": [
     "work_id",
     "file",

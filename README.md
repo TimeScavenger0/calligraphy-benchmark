@@ -29,7 +29,7 @@
 | `data/axes_labels6.csv` | 496 行 | 疏密、藏露 |
 | `data/form_labels.csv` | 496 行 | 字形、欹正、收放 |
 | `data/end_axis_346.csv` | 346 行 | 收笔（正例「出锋」60 张） |
-| `data/labels_master.csv` | 4,381 行 | **八轴人工标注主表**（1,064 图，含 `source` / `split`，推荐优先使用） |
+| `data/labels_master.csv` | 4,761 行 | **八轴人工标注主表**（1,312 图，含 `source` / `split`，推荐优先使用） |
 | `data/full_library_hierarchy.csv` | 6,818 行 | **层级表**：朝代→书家→书体→逐字九轴 + 来源 + 置信度 |
 | `data/full_library_hierarchy.xlsx` | 6,818 行 | 同上，Excel 版 |
 | `data/stroke_level_220.csv` | 220 行 | 笔画级：该字最突出的一笔及其类型 |
@@ -41,7 +41,7 @@
 | `data/v9_eval.csv` | 8 行 | 扩充后三协议评估（**早于 round4 那批标注，n 与主表不同**） |
 | `data/eval_axes.csv` | 8 行 | 以 `labels_master` 为准重算的三协议评估，论文表 1 用这一份 |
 
-**四个 `*_labels*.csv` 是最初分批标注的原始记录**，保留只为留痕；做任何建模请用 `labels_master.csv`——它是合并、去重、补齐 `split` 与 `y` 之后的长表，1,064 图、4,381 条。两者不要混用，否则样本量对不上。
+**四个 `*_labels*.csv` 是最初分批标注的原始记录**，保留只为留痕；做任何建模请用 `labels_master.csv`——它是合并、去重、补齐 `split` 与 `y` 之后的长表，1,312 图、4,761 条。两者不要混用，否则样本量对不上。
 
 **`v9_eval.csv` 与 `eval_axes.csv` 的区别**：前者算于 round4 那批标注之前（欹正 n=513、藏露 n=502），后者以当前主表为准（533 / 562）。论文表 1 用的是后者的数字，重算脚本是 `code/eval_axes.py`。
 
