@@ -166,9 +166,8 @@ decisions here rest on AC1.
 \subsection{Corpus and provenance}
 Images come from HCSU~\cite{yao2026hcsu} (CC BY-NC 4.0) at their native
 256$\times$256 and are not re-cropped, so stroke width in the corpus is roughly 11
-pixels. That is small enough to worry about, but a stroke-width control---thin
-characters are not systematically harder for the probe---found no support for it
-(Section~\ref{sec:computable}).
+pixels. That is small enough to worry about, but Section~\ref{sec:computable} tests it
+and finds no support.
 The working set is the 6,818-character corpus: 49 calligraphers, each
 represented by 2 to 180 characters (median 178), across five scripts (running
 2,242, cursive 1,708, standard 1,799, clerical 712, seal 357). Calligrapher
@@ -178,9 +177,10 @@ average over held-out calligraphers, never the performance of a single hand.
 Intended users are three: glyph and font pipelines that need per-character style
 constraints instead of a work-level description; cultural-heritage archives that
 want to index by brushwork and not only by calligrapher and date; and dataset
-builders, who need a reliability report before reusing style labels. The cost of
-getting this wrong is concrete: conditioning a generator on Linkage or Turn, whose
-script dependence is .25 and .19, produces a script rather than a brush habit.
+builders, who need a reliability report before reusing style labels. Getting this wrong is concrete: the top decile of Linkage is 71\% cursive
+against a 25\% base rate, and Turn's is 60\% standard against 26\%---conditioning on
+these scores is, to a first approximation, conditioning on the script. We did not
+train a generator, so what a decoder makes of that is untested.
 
 \subsection{Attributes and instrument}
 Ten terms are annotated as binary judgements with a third, explicit
