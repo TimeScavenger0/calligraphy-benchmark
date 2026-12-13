@@ -140,13 +140,11 @@ that capacity, not depth, is what the label budget buys.
 \section{Related Work}
 
 \paragraph{Calligraphy datasets.}
-HCSU~\cite{yao2026hcsu} contributes scale and historical provenance; its style
-descriptions are per work, not per character. MCCD~\cite{zhao2025mccd} shifts to
-character-level labels but targets categorical provenance attributes, where a
-label is a lookup in a catalog rather than a judgement about ink. Benchmarks of this kind
-share one omission: they report recognition accuracy rather than the reliability of
-the categories themselves, so a model can be shown to predict a term while the term
-remains unmeasurable.
+HCSU~\cite{yao2026hcsu} contributes scale and provenance; its style descriptions are
+per work, not per character. MCCD~\cite{zhao2025mccd} labels per character, but the
+attributes are catalog lookups rather than judgements about ink. Both share one
+omission: they report recognition accuracy, never the reliability of the categories,
+so a model can be shown to predict a term while the term stays unmeasurable.
 
 \paragraph{Attribute leakage and the bottleneck.}
 We need per-character scores that do not smuggle in the writer's or the script's
@@ -191,9 +189,7 @@ Ending, Form and Staccato. The escape option matters. It is used in 0.4\% to 3.5
 the term, but across annotators the rate ranges from 1\% to 20\%---the single
 largest source of disagreement we observed. Those cases are excluded from scoring
 but retained in the agreement computation, because a judgement that something
-cannot be judged is itself information about the instrument. A separate
-stroke-level layer adds one record per character (220 characters) naming the most
-prominent stroke and its attribute.
+cannot be judged is itself information about the instrument. A stroke-level layer adds one record per character for 220 of them.
 
 The instrument is a written rule document defining each term with exemplars and
 boundary cases, and we regard it as the primary contribution: where it was
@@ -219,12 +215,10 @@ terms; a multi-attribute user must mask per term rather than inner-join, which
 would collapse the table to a few hundred rows.
 
 \subsection{Splits}
-The corpus is split by calligrapher with no overlap: 39 calligraphers (5,296
+The split is calligrapher-isolated, with no overlap: 39 calligraphers (5,296
 characters) for training, 5 (715) for validation, 5 (807) for testing. Random
-splitting is the default in this literature and it is wrong here: with several
-characters per calligrapher and 180 for the largest, a random split places the
-same hand on both sides and the model learns the hand. All numbers below use the
-calligrapher-isolated split.
+splitting is the default in this literature and it is wrong here: with up to 180
+characters per calligrapher it puts the same hand on both sides.
 
 \section{What Is Computable}
 \label{sec:computable}
@@ -286,6 +280,17 @@ the script is held out---neither a reliable knob nor as weak as Exposure.
 \emph{Weak}: Exposure (.582 WS) is decodable in the sense of being above chance,
 but not at a level we would call a measurement---and it has the \emph{highest}
 agreement in the corpus.
+
+Why the classes fall where they do is partly answerable, and taken together the table
+is a decision procedure rather than a leaderboard. Weight, Density and Spread are
+local, low-level measurements---ink mass and spacing---whose meaning does not change
+with genre, which is what $\Delta \le .034$ records; they can serve as per-character
+conditioning knobs and be compared across scripts. Linkage, Turn and Tilt are
+locally visible too, but what they index is largely the genre itself (87\% against
+0\%, $\Delta \ge .19$); they can be used as context inside a known script and
+never compared across scripts. Exposure is a difference of a few pixels at the
+stroke terminus: we ruled out stroke width as the cause and have no better account,
+so it should not be used as a label at all.
 
 That inversion is the paper's main negative finding. Across the seven terms with
 both quantities, the rankings nearly invert (Spearman $-0.96$, Pearson $-0.94$,
@@ -352,8 +357,7 @@ Form was annotated in three classes (square, elongated, flat). Square is the
 unmarked category and absorbed 79\% of judgements (390/495); agreement was 61.2\%
 raw, AC1 .460. We concluded the three-way task was not a judgement at all and
 replaced it with direct measurement: a width/height ratio, winsorised at the 1st
-and 99th percentile because the raw distribution carries 28 outliers (max 10.18,
-median 0.93). Users get a number instead of a dubious class.
+and 99th percentile because the raw distribution carries 28 outliers. Users get a number instead of a dubious class.
 
 \paragraph{Exposure: one rule, 0.30 of AC1.}
 Exposure began at AC1 .545. Adding a single tie-breaking rule---judge the longest
@@ -373,14 +377,11 @@ condition of use rather than a request.
 
 \paragraph{Redistribution.}
 The release ships labels, per-character scores, a manifest mapping each row to its
-HCSU source path, and a script that rebuilds the corpus. The annotated crops
-travel with the labels under the upstream CC BY-NC 4.0 terms, so that a reviewer or
-a re-user can inspect a judgement against the ink it describes. We read the upstream
-dataset card rather than assuming it: HCSU licenses its images and
-dataset-derived visual assets for non-commercial use with attribution and adds no
-further restriction, which is what makes redistributing a labelled subset
-permissible. The full 6,818-image corpus is deliberately not mirrored, because the
-release should not become a competing copy of an upstream resource.
+HCSU source path, and a script that rebuilds the corpus. The annotated crops travel with the labels under the upstream CC BY-NC 4.0 terms,
+so a reviewer can inspect a judgement against the ink it describes; we read the
+upstream dataset card, which licenses images and dataset-derived visual assets for
+non-commercial use with attribution and adds no further restriction. The full
+6,818-image corpus is deliberately not mirrored.
 
 \paragraph{People.}
 The corpus contains no human-subject data, no faces, no living individuals and no
@@ -398,27 +399,23 @@ at the point of use.
 
 \paragraph{Misuse.}
 The resource must not be used to attribute works to individual calligraphers or to
-generate forgeries; the non-commercial upstream licence bounds the latter, and the
-documentation names the former as prohibited rather than merely discouraged. No
-synthetic or LLM-generated annotations are present; every label is human.
+generate forgeries; the upstream licence bounds the latter and the documentation
+prohibits the former. Every label is human; none is synthetic or LLM-generated.
 
 \section{Availability and Maintenance}
 
 Code, labels, scores, splits, the instrument and the datasheet are at
 \url{https://github.com/TimeScavenger0/calligraphy-benchmark}, and the same release
-is archived with a DOI. Given the two derived feature files
-that ship in the archive, \texttt{python code/eval\_axes.py} regenerates
-Table~\ref{tab:map} in seconds using only numpy. The step that assembles geometric
-descriptors and HOG into the feature table is documented rather than shipped, so
-re-users should take that table from the archive.
+is archived with a DOI. Given the two derived feature files in the archive,
+\texttt{python code/eval\_axes.py} regenerates Table~\ref{tab:map} in seconds with
+numpy alone; the step that assembles the feature table is documented rather than
+shipped, so re-users should take it from the archive.
 
-The maintenance plan is versioned and public. The roadmap fixes what is missing
-rather than implying completeness: a reliability probe for Ending, whose AC1 is
-currently absent; repair of the Form instrument if a categorical version is ever
-wanted; a masking helper for the long label table; and tightening the stroke-level
-criteria, where long and square-turned track measurement well but thick and thin do
-not (29\% and 17\%). Changes are recorded
-as versioned notes, never silently.
+The roadmap fixes what is missing rather than implying completeness: a reliability
+probe for Ending; repair of the Form instrument if a categorical version is wanted;
+a masking helper for the long label table; and tighter stroke-level criteria, where
+long and square-turned track measurement but thick and thin do not (29\% and 17\%).
+Changes are versioned notes, never silent.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
