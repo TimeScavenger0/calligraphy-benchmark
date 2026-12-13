@@ -15,3 +15,4 @@ __pycache__/
 Thumbs.db
 blind_pack/
 dist/
+*.bak
