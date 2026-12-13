@@ -49,15 +49,14 @@ Calligraphy Style Terms Are Computable}
 \renewcommand{\shortauthors}{Sun et al.}
 
 \begin{abstract}
-Calligraphy criticism describes brushwork with a compact, stable vocabulary: a
-stroke turns squarely or roundly, sits light or heavy, ends with a returned or
-a pointed tip. Digital collections and CJK font pipelines increasingly consume
-those words as if their meaning were settled, yet no public resource reports
-whether a given term can actually be used as a label. We argue that a style
-term qualifies only if three separable conditions hold---trained readers agree
-on it, the judgement tracks the character rather than the script it belongs to,
-and it is recoverable from the image with the writer hidden---and we release a
-character-level resource that measures all three on the same characters.
+Calligraphy criticism describes brushwork with a compact vocabulary: a stroke turns
+squarely or roundly, sits light or heavy, ends returned or pointed. Digital
+collections and CJK font pipelines consume those words as if their meaning were
+settled, yet no public resource reports whether a term can be used as a label.
+We argue that a style term qualifies only if three separable conditions hold---readers
+agree on it, the judgement tracks the character rather than its script, and it is
+recoverable with the writer hidden---and release a character-level resource that
+measures all three on the same characters.
 CalligraphyBench builds on 6,818 calligraphic characters by 49 calligraphers in
 five scripts; 1,064 of them carry 4,761 hand judgements gathered over successive rounds,
 80 re-annotated blind by the same reader and 80 annotated independently by a
@@ -82,80 +81,79 @@ measurability, style attributes, cultural heritage}
 
 \section{Introduction}
 
-Chinese calligraphy is written about in a shared evaluative vocabulary. A
-character is square-turned or round-turned, heavy or light, connected or broken;
-its tip is concealed or exposed. These words are not decorative. Archives index
-by them, teachers grade with them, and generative font pipelines now need them as
-conditioning signal: a pipeline that must produce a whole typeface in one hand
-needs per-character style constraints, not one sentence about a calligrapher.
+Chinese calligraphy is written about in a shared evaluative vocabulary: a character
+is square- or round-turned, heavy or light, connected or broken, its tip concealed or
+exposed. Archives index by these words, teachers grade with them, and generative font
+pipelines \cite{azadi2018font,park2021fewshot} now need them as conditioning signal---a
+pipeline that must produce a whole typeface in one hand needs per-character
+constraints, not one sentence about a calligrapher.
 
-Two things are missing before the vocabulary can carry that weight. The first is
-granularity. HCSU~\cite{yao2026hcsu} is the largest historical calligraphy
-resource to date---39,307 characters---but only 7,020 of them are annotated, and
-its annotations are directory-level: one expert description is shared by every
-character in a calligrapher--script folder, so 7,020 records hold 78 distinct
-label values, a 90-fold redundancy. MCCD~\cite{zhao2025mccd} does annotate per
-character, but with provenance categories---script, dynasty, calligrapher---which
-name where a character came from, not how it was written. Neither provides
-per-character judgements about brushwork.
+Two gaps remain. The first is granularity: HCSU~\cite{yao2026hcsu}, the largest
+historical resource at 39,307 characters, annotates only 7,020 of them and does so at
+directory level---one expert description is shared by every character in a
+calligrapher--script folder, so 7,020 records hold 78 distinct values, a 90-fold
+redundancy. MCCD~\cite{zhao2025mccd} annotates per character, but with provenance
+categories---script, dynasty, calligrapher---which say where a character came from,
+not how it was written.
 
-The second gap is less visible and, we think, more consequential. A style term is
-treated as a property of the image, but it is really a claim that can fail in
-three independent ways. Readers may not agree on it, however well their
-instrument is written. It may describe the genre rather than the character---in
-our corpus the term turn is square-turned in 87\% of standard-script characters
-and 0\% of seal-script ones, so a model that predicts it well may only be
-recognising the script. Or it may simply not be decodable from a 256$\times$256
-raster at all. A dataset that reports accuracy under one protocol cannot
-distinguish these failures, and a consumer cannot tell a usable label from a
+The second gap is the one we care about. A style term is treated as a property of the
+image, but it is a claim that can fail in three independent ways: readers may not
+agree on it; it may describe the genre rather than the character (Turn is
+square-turned in 87\% of standard-script characters and 0\% of seal-script ones, so a
+model that predicts it may only be recognising the script); or it may not be
+decodable from a 256$\times$256 raster at all. Reporting accuracy under one protocol
+cannot tell these apart, so a consumer cannot distinguish a usable label from a
 worn-out one.
 
-CalligraphyBench annotates 1,064 characters with eight brushwork terms, in four
-rounds of targeted annotation, and evaluates every term under three protocols. The
-results are mixed in a useful way: three of eight terms survive every protocol,
-three are readable only inside a script, two never settle, and two failed
-outright---documented, because the failures are the part a re-user needs.
+CalligraphyBench annotates 1,064 characters with eight brushwork terms and evaluates
+every term under three protocols. Three survive every protocol, three are readable
+only inside a script, one sits in between, one is weak, and two failed outright---documented,
+because the failures are the part a re-user needs.
 
 \smallskip
 \noindent\textbf{Contributions.}
-(i) A per-character annotation of eight brushwork terms over 1,064 characters of
-a 6,818-character multi-calligrapher corpus---4,761 judgements, expanded over
-successive rounds---with an instrument detailed enough for a third party to reproduce a
-label.
-(ii) Two independent reliability probes---blind re-annotation of 80 characters by
-the same reader, and annotation of the same 80 by a second reader---reported as
-Gwet's AC1 rather than kappa, with bootstrap intervals.
-(iii) A three-protocol computability benchmark, and the finding that within-script
-evaluation is mandatory: the two looser protocols overstate attribute quality by
-up to 0.31.
-(iv) A measurability map for the vocabulary, and quantitatively attributed
-negative results, including one term retired after three annotation rounds and one
-label replaced by direct measurement.
-(v) The full release: labels, per-character scores for all 6,818 characters,
-calligrapher-isolated splits, instrument, and scripts that regenerate every number
-in this paper.
-(vi) A comparison of eleven model configurations under the same split, which shows
-that capacity, not depth, is what the label budget buys.
+(i) A per-character annotation of eight brushwork terms over 1,064 characters of a
+6,818-character corpus---4,761 judgements---with an instrument detailed enough for a
+third party to reproduce a label.
+(ii) Two reliability probes (blind re-annotation of 80 characters by the same reader
+and by a second reader), reported as Gwet's AC1 with bootstrap intervals.
+(iii) A three-protocol computability benchmark showing that within-script evaluation is
+mandatory: the looser protocols overstate quality by up to 0.31.
+(iv) A measurability map, attributed negative results (one term retired, one label
+replaced by measurement), and the full release: labels, per-character scores for all
+6,818 characters, splits, instrument and scripts that regenerate every number.
 
 \section{Related Work}
 
 \paragraph{Calligraphy datasets.}
-HCSU~\cite{yao2026hcsu} contributes scale and provenance; its style descriptions are
-per work, not per character. MCCD~\cite{zhao2025mccd} labels per character, but the
-attributes are catalog lookups rather than judgements about ink. Both share one
-omission: they report recognition accuracy, never the reliability of the categories,
-so a model can be shown to predict a term while the term stays unmeasurable.
+Recognition benchmarks span offline and in-the-wild settings
+\cite{zhang2017hccr,zhang2020scut}, and heritage collections ship as linked or
+multimodal resources \cite{wan2024wumkg,wang2024oracle}. HCSU~\cite{yao2026hcsu}
+contributes scale and provenance, but its style descriptions are per work; MCCD
+\cite{zhao2025mccd} labels per character, but its attributes are catalog lookups
+rather than judgements about ink. All report recognition accuracy, never the
+reliability of the categories.
+
+\paragraph{Calligraphy synthesis.}
+Generation moved from encoder--decoder GANs \cite{lyu2017calligraphy,chang2018cyclegan}
+to few-shot font transfer \cite{azadi2018font,park2021fewshot,cha2020dual,gao2019artistic,wen2021zigan,yang2024fontdiffuser}
+and diffusion \cite{liao2023calliffusion}; all of it is conditioned on a reference
+style image, none on a measured attribute.
 
 \paragraph{Attribute leakage and the bottleneck.}
 We need per-character scores that do not smuggle in the writer's or the script's
 identity. Adversarial removal is standard but the evidence for it is poor:
 Elazar and Goldberg~\cite{elazar2018adversarial} recover protected attributes from
-scrubbed representations. We compress instead, following the information bottleneck
-view~\cite{tishby2015deep}: 1536-d crop features are reduced to 32 dimensions before
-any probe is fitted.
+scrubbed representations, and style representations are usually learned without any
+check that the attribute and the writer are separable
+\cite{siddharth2017disentangled,jin2022style}. We compress instead, following the
+information bottleneck view~\cite{tishby2015deep}: 1536-d crop features are reduced
+to 32 dimensions before any probe is fitted.
 
 \paragraph{Agreement coefficients.}
-We report Gwet's AC1 alongside raw agreement and Cohen's kappa. Kappa is
+Agreement statistics are contested in content analysis and computational
+linguistics \cite{krippendorff2004reliability,hayes2007standard,artstein2008agreement},
+so we report Gwet's AC1 alongside raw agreement and Cohen's kappa. Kappa is
 severely depressed when one class is rare---the norm here, since only 17\% of
 characters end in an exposed tip---and the AC1/kappa divergence under skewed
 marginals is documented~\cite{wongpakaran2013kappa}. Both ship with the release;
@@ -168,38 +166,31 @@ Images come from HCSU~\cite{yao2026hcsu} (CC BY-NC 4.0) at their native
 256$\times$256 and are not re-cropped, so stroke width in the corpus is roughly 11
 pixels. That is small enough to worry about, but Section~\ref{sec:computable} tests it
 and finds no support.
-The working set is the 6,818-character corpus: 49 calligraphers, each
-represented by 2 to 180 characters (median 178), across five scripts (running
-2,242, cursive 1,708, standard 1,799, clerical 712, seal 357). Calligrapher
-coverage is therefore uneven in the tail; every figure reported below is an
-average over held-out calligraphers, never the performance of a single hand.
+The working set is the 6,818-character corpus: 49 calligraphers, 2 to 180 characters
+each (median 178), across five scripts (running 2,242, cursive 1,708, standard 1,799,
+clerical 712, seal 357). Every figure below is an average over held-out
+calligraphers, never the performance of a single hand.
 
-Intended users are three: glyph and font pipelines that need per-character style
-constraints instead of a work-level description; cultural-heritage archives that
-want to index by brushwork and not only by calligrapher and date; and dataset
-builders, who need a reliability report before reusing style labels. Getting this wrong is concrete: script explains over half of Linkage's score
-variance and a third of Ending's (Table~\ref{tab:script}), so conditioning on these
-scores is conditioning on the script. We did not train a generator, so what a decoder
-makes of that is untested.
+Intended users are three: font pipelines that need per-character style constraints;
+archives that want to index by brushwork, not only by calligrapher and date; and
+dataset builders who need a reliability report before reusing labels. Getting this
+wrong is concrete: script explains half of Linkage's score variance (Table~\ref{tab:map}),
+so conditioning on that score is conditioning on the genre. We did not train a
+generator, and do not claim what a decoder would make of it.
 
 \subsection{Attributes and instrument}
-Ten terms are annotated as binary judgements with a third, explicit
-indistinguishable option: Turn, Weight, Linkage, Density, Exposure, Tilt, Spread,
-Ending, Form and Staccato. The escape option matters. It is used in 0.4\% to 3.5\% of judgements depending on
-the term, but across annotators the rate ranges from 1\% to 20\%---the single
-largest source of disagreement we observed. Those cases are excluded from scoring
-but retained in the agreement computation, because a judgement that something
-cannot be judged is itself information about the instrument. A stroke-level layer adds one record per character for 220 of them.
+Ten terms are binary judgements with a third, explicit indistinguishable option:
+Turn, Weight, Linkage, Density, Exposure, Tilt, Spread, Ending, Form, Staccato. The
+escape is used in 0.4--3.5\% of judgements per term but in 1--20\% per annotator---the
+largest source of disagreement we observed. Those cases are excluded from scoring and
+retained in the agreement computation, because a judgement that something cannot be
+judged is itself information about the instrument.
 
-The instrument is a written rule document defining each term with exemplars and
-boundary cases, and we regard it as the primary contribution: where it was
-ambiguous, agreement collapsed; where it was sharpened, agreement recovered
-(Section~\ref{sec:negative}).
-
-With 80 double-labelled characters the 95\% bootstrap interval on AC1 is roughly
-$\pm$0.15 wide, so only large contrasts in Table~\ref{tab:map} should be read as
-differences between terms; the release ships the intervals and the script that
-recomputes them.
+The instrument is a written rule document with exemplars and boundary cases, and we
+regard it as the primary contribution: where it was ambiguous, agreement collapsed;
+where it was sharpened, agreement recovered (Sec.~\ref{sec:negative}). With 80
+double-labelled characters the 95\% interval on AC1 is about $\pm$0.15 wide, so only
+large contrasts in Table~\ref{tab:map} should be read as differences between terms.
 
 Annotation was per character, with calligrapher and script hidden, roughly two
 seconds per item. Two probes measure reliability. \emph{Reproducibility}: 80
@@ -224,14 +215,12 @@ characters per calligrapher it puts the same hand on both sides.
 \label{sec:computable}
 
 \subsection{Three protocols}
-We evaluate every term under three protocols of increasing strictness.
-\emph{LOCO} (leave-one-calligrapher) holds out calligraphers and asks whether the
-judgement generalises to an unseen hand. \emph{LOSO} (leave-one-script) holds out a
-whole script and asks whether it generalises across genres. \emph{WS}
-(within-script) trains and tests inside a script and asks the question a user
-actually asks: among two standard-script characters, which is heavier? The
-difference $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates how much of a term
-is script identity rather than brushwork.
+Three protocols of increasing strictness. \emph{LOCO} (leave-one-calligrapher)
+asks whether the judgement generalises to an unseen hand. \emph{LOSO}
+(leave-one-script) holds out a whole script and asks whether it generalises across
+genres. \emph{WS} (within-script) asks the question a user actually asks: among two
+standard-script characters, which is heavier? $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$
+estimates how much of a term is script identity rather than brushwork.
 
 All figures are areas under the ROC curve (AUC), orientation-corrected per
 evaluation as $\max(\mathrm{AUC}, 1-\mathrm{AUC})$: the sign convention of a linear
@@ -243,23 +232,18 @@ and the raw tables ship with the release.
 Each image yields 20 geometric descriptors, a 512-d HOG and a 1536-d crop
 representation from a pre-trained ResNet18 (3$\times$3 crop pooling). The crop
 representation is reduced to 32 principal components (63\% of variance) and a
-linear probe is fitted on top. The probe is the instrument, not the ceiling, and we tested that rather than
-assumed it: eleven alternatives under the same split and one shared recipe. Capacity
-separates them, not depth. ResNet18 with layer4 unfrozen carries 8.4 M parameters
-for 810 training images, reaches 0.782 on the held-out calligraphers against the
-probe's 0.793, and bottoms out at the second epoch; four models under 1.5 M reach
-0.803--0.825, and pseudo-label self-training helps neither teacher. Table~\ref{tab:map}
-therefore reports the probe, the conservative instrument, while the shipped scores
-come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status and confidence.
-The per-axis ordering is not uniform: the probe leads on Tilt (.717 against .630)
-and Weight (.902 against .884), so the larger model is a default, not the answer. We also tested whether 11-pixel strokes are the limit by splitting each
-axis into stroke-width terciles: the within-script AUC does not fall on the thin
-third (Weight .892/.780/.832, Ending .801/.813/.695), so resolution is not
-what makes the weak terms weak.
+linear probe is fitted on top. The probe is the instrument, not the ceiling: eleven alternatives under the same
+split show that capacity, not depth, separates them. ResNet18 with layer4 unfrozen
+(8.4 M trainable for 810 images) reaches 0.782 and bottoms out at epoch two; four
+models under 1.5 M reach 0.803--0.825. Table~\ref{tab:map} reports the probe, while
+the shipped scores come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status
+and confidence---a default, not the answer everywhere: the probe leads on Tilt (.717
+against .630) and Weight (.902 against .884). Stroke width is not the limit either:
+splitting each axis into width terciles leaves the within-script AUC flat (Weight
+.892/.780/.832, Ending .801/.813/.695).
 
 \subsection{Results}
-Table~\ref{tab:map} gives the map. Four outcomes appear, and they are not
-points on a single scale.
+Table~\ref{tab:map} gives the map: four outcomes, not points on a single scale.
 
 \emph{Computable and transportable}: Weight (.796 WS), Density (.715) and Spread
 (.693), each with $\Delta \le .034$. These terms mean the same thing across
@@ -267,11 +251,10 @@ scripts and can serve as conditioning knobs.
 
 \emph{Computable only inside a script}: Linkage (.693 WS), Turn (.618) and Tilt
 (.606), which lose .19 to .25 when the script is held out. Linkage is the clearest
-case and the one the expansion moved: 148 more cursive and running-script characters
-raised its within-script AUC by .12 while its leave-one-script value stayed at
-.519, because connectivity is largely what distinguishes one script from another.
-Turn runs from 87\% square-turned in standard script to 0\% in seal script, and
-leave-one-calligrapher alone would have advertised .798, .816 and .737.
+case: 148 more cursive and running-script characters raised its within-script AUC by
+.12 while its leave-one-script value stayed at .519, because connectivity is largely
+what distinguishes one script from another. Leave-one-calligrapher alone would have
+advertised .798, .816 and .737.
 
 \emph{Moderate}: Ending (.627 WS) gained from the expansion but still loses .12 when
 the script is held out---neither a reliable knob nor as weak as Exposure.
@@ -280,43 +263,27 @@ the script is held out---neither a reliable knob nor as weak as Exposure.
 but not at a level we would call a measurement---and it has the \emph{highest}
 agreement in the corpus.
 
-Why the classes fall where they do is partly answerable, and taken together the table
-is a decision procedure rather than a leaderboard. Weight, Density and Spread are
-local, low-level measurements---ink mass and spacing---whose meaning does not change
-with genre: script explains .06 to .09 of their score variance, against .45 to
-.54 for Linkage and Turn. They can serve as per-character conditioning knobs and be
-compared across scripts. Linkage, Turn and Tilt are
-locally visible too, but what they index is largely the genre itself (87\% against
-0\%, $\Delta \ge .19$); they can be used as context inside a known script and
-never compared across scripts. Exposure is a difference of a few pixels at the
-stroke terminus: we ruled out stroke width as the cause and have no better account,
-so it should not be used as a label at all.
+The table is a decision procedure, not a leaderboard. Weight, Density and Spread are
+local measurements---ink mass and spacing---whose meaning does not change with genre
+(script explains .06--.09 of their variance, against .45--.54 for Linkage and Turn):
+they can serve as per-character knobs, comparable across scripts. Linkage, Turn and
+Tilt are locally visible too, but index the genre itself (87\% against 0\%, $\Delta
+\ge .19$): usable as context inside a known script, never compared across scripts.
+Exposure is a few pixels at the stroke terminus; we ruled out stroke width and have
+no better account, so it should not be used as a label.
 
-\begin{table}[t]
+
+
+
+\begin{figure*}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3.4pt}
-\begin{tabular}{lrrl}
-\toprule
-Term & $\eta^2$ & Top decile & Bottom decile \\
-\midrule
-  Linkage  & 0.538 & curs. 71, run. 28 & cleri. 54, std. 30 \\
-  Exposure & 0.497 & cleri. 60, seal 28 & curs. 54, run. 43 \\
-  Turn     & 0.448 & std. 60, cleri. 29 & curs. 58, run. 23 \\
-  Ending   & 0.405 & curs. 72, run. 25 & cleri. 60, std. 20 \\
-  Tilt     & 0.317 & curs. 63, run. 28 & cleri. 45, std. 30 \\
-  Spread   & 0.148 & curs. 58, run. 23 & std. 44, run. 25 \\
-  Weight   & 0.088 & cleri. 35, run. 28 & curs. 36, run. 27 \\
-  Density  & 0.059 & run. 42, cleri. 21 & curs. 47, run. 20 \\
-\bottomrule
-\end{tabular}
-\caption{How much of each score is script. $\eta^2$ is the fraction of score variance
-explained by script; the last two columns name the two most frequent scripts in the
-top and bottom decile, as a percentage of that decile (curs.\ cursive, run.\ running,
-std.\ standard, cleri.\ clerical, seal; corpus base rates 33, 26, 25, 10 and 5).}
-\label{tab:script}
-\end{table}
-
+\includegraphics[width=\textwidth]{fig1.png}
+\caption{What a judgement looks like. (a)~One annotated character per term, positive
+class above the negative, each from a different calligrapher. (b)~AC1 against
+within-script AUC for the seven terms with both; the least-squares line shows the
+inversion---the terms readers agree on are the ones the probe cannot read.}
+\label{fig:examples}
+\end{figure*}
 
 That inversion is the paper's main negative finding. Across the seven terms with
 both quantities, the rankings nearly invert (Spearman $-0.96$, Pearson $-0.94$,
@@ -330,20 +297,20 @@ pointed because the answer is locally inspectable, whereas decoding it through a
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{lrrrrrrl}
+\begin{tabular}{lrrrrrrrl}
 \toprule
-Attribute & $n$ & AC1 & LOCO & LOSO & WS & $\Delta$ & Reading \\
+Attribute & $n$ & AC1 & LOCO & LOSO & WS & $\Delta$ & $\eta^2$ & Reading \\
 \midrule
-Weight   & 558 & .515 & .913 & .882 & \textbf{.796} & .031 & computable \\
-Density  & 493 & .582 & .822 & .806 & \textbf{.715} & .016 & computable \\
-Spread   & 673 & .640 & .758 & .724 & \textbf{.693} & .034 & computable \\
-Linkage  & 758 & .696 & .798 & .546 & .693 & .252 & within script only \\
-Turn     & 580 & .759 & .816 & .623 & .618 & .193 & within script only \\
-Tilt     & 598 & .714 & .737 & .539 & .606 & .198 & within script only \\
-Ending   & 461 & --   & .721 & .602 & .627 & .119 & moderate \\
-Exposure & 640 & .848 & .805 & .721 & .582 & .084 & weak \\
-Form     & 492 & .460 & --   & --   & --   & --   & label abandoned \\
-Staccato & 220 & .300 & --   & --   & --   & --   & retired \\
+Weight   & 558 & .515 & .913 & .882 & \textbf{.796} & .031  & .088 & computable \\
+Density  & 493 & .582 & .822 & .806 & \textbf{.715} & .016  & .059 & computable \\
+Spread   & 673 & .640 & .758 & .724 & \textbf{.693} & .034  & .148 & computable \\
+Linkage  & 758 & .696 & .798 & .546 & .693 & .252  & .538 & within script only \\
+Turn     & 580 & .759 & .816 & .623 & .618 & .193  & .448 & within script only \\
+Tilt     & 598 & .714 & .737 & .539 & .606 & .198  & .317 & within script only \\
+Ending   & 461 & --   & .721 & .602 & .627 & .119  & .405 & moderate \\
+Exposure & 640 & .848 & .805 & .721 & .582 & .084  & .497 & weak \\
+Form     & 492 & .460 & --   & --   & --   & --   & --   & label abandoned \\
+Staccato & 220 & .300 & --   & --   & --   & --   & --   & retired \\
 \bottomrule
 \end{tabular}
 \caption{The measurability map. $n$ is the number of annotated characters for
@@ -352,7 +319,7 @@ under leave-one-calligrapher, leave-one-script and within-script protocols
 (orientation-corrected, Sec.~\ref{sec:computable}); $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates script dependence.
 AC1 is the latest two-reader measurement on 80 double-labelled characters under the
 final wording of each instrument, absent for Ending (annotated after that probe
-closed). Form is measured directly, so probe AUCs do not apply.}
+closed). $\eta^2$ is the fraction of score variance explained by script (Sec.~\ref{sec:computable}). Form is measured directly, so probe AUCs do not apply.}
 \label{tab:map}
 \end{table*}
 
@@ -362,45 +329,26 @@ closed). Form is measured directly, so probe AUCs do not apply.}
 Four of the ten terms gave trouble, each in a different way. We report them as
 findings because they are the part a re-user cannot recover from a leaderboard.
 
-\paragraph{Staccato: retired after three rounds.}
-Three rounds and two boundary revisions left Staccato at AC1 .300 (raw 65.0\%,
-kappa .303), the lowest in the corpus, and uncorrelated with measured stroke width.
-We retire it as a label and keep the annotations as a descriptive field, so the
-negative evidence stays inspectable.
-
-\paragraph{Ending: a replacement term that worked immediately.}
-Ending (returned versus pointed tip) replaced it---a boundary a reader can point at
-rather than debate, labelled in one pass. We report no AC1: the batch postdates the
-double-labelled probe, and a figure we cannot recompute is worse than none.
-
-\paragraph{Form: a label with a default bucket is not a choice.}
-Form was annotated in three classes (square, elongated, flat); the unmarked one
-absorbed 79\% of judgements (390/495), agreement 61.2\% raw, AC1 .460. The three-way
-task was not a judgement, so we replaced it with a winsorised width/height ratio:
-a number instead of a dubious class.
-
-\paragraph{Exposure: one rule, 0.30 of AC1.}
-Exposure began at AC1 .545. Adding a single tie-breaking rule---judge the longest
-stroke, not the average impression---raised it to .848. We record the size of this
-jump because instrument revisions are usually described as housekeeping while they
-are, in fact, the main lever.
+\emph{Staccato} was retired after three rounds and two boundary revisions left it
+at AC1 .300 (raw 65.0\%, kappa .303), the lowest in the corpus, and uncorrelated with
+measured stroke width; the annotations stay as a descriptive field.
+\emph{Ending} (returned versus pointed tip) replaced it in one pass, and we report
+no AC1 because that batch postdates the double-labelled probe.
+\emph{Form} had a default bucket: the unmarked class absorbed 79\% of judgements
+(390/495), agreement 61.2\% raw, AC1 .460---not a judgement, so it became a
+winsorised width/height ratio.
+\emph{Exposure} moved from AC1 .545 to .848 on a single tie-breaking rule (judge the
+longest stroke, not the average impression), which is worth recording because
+instrument revisions look like housekeeping and are in fact the main lever.
 
 \section{Ethical Use of Data}
 \label{sec:ethics}
 
-\paragraph{Provenance and licence.}
-All images derive from HCSU~\cite{yao2026hcsu}, published under CC BY-NC 4.0. We
-claim no rights over them. Derived annotations, scores and the instrument are
-released under the same CC BY-NC 4.0 terms to avoid any conflict with upstream;
-code is MIT. Attribution to HCSU is required of every user and is stated as a
-condition of use rather than a request.
-
-\paragraph{Redistribution.}
-The release ships labels, per-character scores, a manifest mapping each row to its
-HCSU source path, and a script that rebuilds the corpus. The annotated crops travel with the labels under the upstream CC BY-NC 4.0 terms,
-so a reviewer can inspect a judgement against the ink it describes; we read the
-upstream dataset card, which licenses images and dataset-derived visual assets for
-non-commercial use with attribution and adds no further restriction. The full
+\emph{Provenance and redistribution.} All images derive from HCSU~\cite{yao2026hcsu}
+(CC BY-NC 4.0) and we claim no rights over them; annotations, scores and the
+instrument ship under the same terms, code under MIT, with attribution to HCSU
+stated as a condition of use. We read the upstream dataset card rather than assuming
+it, which is what makes redistributing the annotated crops permissible; the full
 6,818-image corpus is deliberately not mirrored.
 
 \paragraph{People.}
@@ -420,18 +368,19 @@ forgeries. Every label is human.
 
 \section{Availability and Maintenance}
 
-Code, labels, scores, splits, the instrument and the datasheet are at
-\url{https://github.com/TimeScavenger0/calligraphy-benchmark}, and the same release
-is archived with a DOI. Given the two derived feature files in the archive,
-\texttt{python code/eval\_axes.py} regenerates Table~\ref{tab:map} in seconds with
-numpy alone; the step that assembles the feature table is documented rather than
-shipped, so re-users should take it from the archive.
-
-The roadmap fixes what is missing rather than implying completeness: a reliability
-probe for Ending; repair of the Form instrument if a categorical version is wanted;
-a masking helper for the long label table; and tighter stroke-level criteria, where
-long and square-turned track measurement but thick and thin do not (29\% and 17\%).
-Changes are versioned notes, never silent.
+Code, labels, scores, splits, the instrument and the datasheet
+\cite{gebru2018datasheets} are at
+\url{https://github.com/TimeScavenger0/calligraphy-benchmark}, archived with a DOI.
+The archive holds the 1,064 annotated crops, \texttt{labels\_master.csv} (4,761 rows
+over axis, work\_id, file, y, value, source, split, script, carrier, calligrapher),
+the score tables and the CSVs behind Table~\ref{tab:map};
+provenance follows the data-statement form \cite{bender2018data} and open gaps are
+listed as documentation debt \cite{bandy2021debt}. With the two derived feature
+files, \texttt{code/eval\_axes.py} regenerates Table~\ref{tab:map} with numpy alone.
+The roadmap names what is missing: a reliability probe for Ending, a categorical
+Form instrument if one is wanted, a masking helper for the long table, and tighter
+stroke-level criteria (long and square-turned track measurement; thick and thin do
+not, at 29\% and 17\%). Changes are versioned, never silent.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
