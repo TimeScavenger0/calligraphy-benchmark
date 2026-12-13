@@ -59,16 +59,17 @@ on it, the judgement tracks the character rather than the script it belongs to,
 and it is recoverable from the image with the writer hidden---and we release a
 character-level resource that measures all three on the same characters.
 CalligraphyBench builds on 6,818 calligraphic characters by 49 calligraphers in
-five scripts; 1,064 of them carry 4,381 hand judgements gathered in four rounds,
+five scripts; 1,064 of them carry 4,761 hand judgements gathered over successive rounds,
 80 re-annotated blind by the same reader and 80 annotated independently by a
 second. Every term is evaluated
 under leave-one-calligrapher, leave-one-script and within-script protocols. Of
 ten terms, three survive every protocol (Weight .796, Density .715, Spread .693),
 three are readable only inside a script and collapse when the script is held out
-(Linkage .693, Tilt .623, Turn .618), two are weak, and two failed outright and
+(Linkage .693, Turn .618, Tilt .606), one sits in between (Ending .627), one is
+weak (Exposure .582), and two failed outright and
 are released as documented failures. Agreement and
 computability dissociate to the point of inversion: across the seven evaluated
-terms the ranking by inter-annotator agreement is exactly the reverse of the
+terms the ranking by inter-annotator agreement is almost exactly the reverse of the
 ranking by within-script AUC, which falsifies the convenient assumption that a
 term humans agree on is a term a model can read. An
 instrument-level change, not more annotation, rescued one term from .545 to .848.
@@ -118,8 +119,8 @@ outright---documented, because the failures are the part a re-user needs.
 \smallskip
 \noindent\textbf{Contributions.}
 (i) A per-character annotation of eight brushwork terms over 1,064 characters of
-a 6,818-character multi-calligrapher corpus---4,381 judgements, expanded in four
-rounds---with an instrument detailed enough for a third party to reproduce a
+a 6,818-character multi-calligrapher corpus---4,761 judgements, expanded over
+successive rounds---with an instrument detailed enough for a third party to reproduce a
 label.
 (ii) Two independent reliability probes---blind re-annotation of 80 characters by
 the same reader, and annotation of the same 80 by a second reader---reported as
@@ -148,13 +149,12 @@ the categories themselves, so a model can be shown to predict a term while the t
 remains unmeasurable.
 
 \paragraph{Attribute leakage and the bottleneck.}
-We need per-character style scores that do not smuggle in the writer's or the
-script's identity. Adversarial removal is the standard instrument and the evidence
-for it is poor: Elazar and Goldberg~\cite{elazar2018adversarial} recover protected
-attributes from representations that were adversarially scrubbed. We compress
-instead, following the information bottleneck view~\cite{tishby2015deep}: the
-1536-d crop representation is reduced to 32 dimensions by PCA before any probe is
-fitted---a blunt instrument, but a transparent one.
+We need per-character scores that do not smuggle in the writer's or the script's
+identity. Adversarial removal is standard but the evidence for it is poor:
+Elazar and Goldberg~\cite{elazar2018adversarial} recover protected attributes from
+scrubbed representations. We compress instead, following the information bottleneck
+view~\cite{tishby2015deep}: 1536-d crop features are reduced to 32 dimensions before
+any probe is fitted.
 
 \paragraph{Agreement coefficients.}
 We report Gwet's AC1 alongside raw agreement and Cohen's kappa. Kappa is
@@ -168,7 +168,9 @@ decisions here rest on AC1.
 \subsection{Corpus and provenance}
 Images come from HCSU~\cite{yao2026hcsu} (CC BY-NC 4.0) at their native
 256$\times$256 and are not re-cropped, so stroke width in the corpus is roughly 11
-pixels---an important and, as Section~\ref{sec:computable} shows, limiting fact.
+pixels. That is small enough to worry about, but a stroke-width control---thin
+characters are not systematically harder for the probe---found no support for it
+(Section~\ref{sec:computable}).
 The working set is the 6,818-character corpus: 49 calligraphers, each
 represented by 2 to 180 characters (median 178), across five scripts (running
 2,242, cursive 1,708, standard 1,799, clerical 712, seal 357). Calligrapher
@@ -178,13 +180,16 @@ average over held-out calligraphers, never the performance of a single hand.
 Intended users are three: glyph and font pipelines that need per-character style
 constraints instead of a work-level description; cultural-heritage archives that
 want to index by brushwork and not only by calligrapher and date; and dataset
-builders, who need a reliability report before reusing style labels.
+builders, who need a reliability report before reusing style labels. The cost of
+getting this wrong is concrete: conditioning a generator on Linkage or Turn, whose
+script dependence is .25 and .19, produces a script rather than a brush habit.
 
 \subsection{Attributes and instrument}
 Ten terms are annotated as binary judgements with a third, explicit
 indistinguishable option: Turn, Weight, Linkage, Density, Exposure, Tilt, Spread,
-Ending, Form and Staccato. The escape option matters. Between 0.4\% and 3.5\% of
-judgements use it depending on the term; those cases are excluded from scoring
+Ending, Form and Staccato. The escape option matters. It is used in 0.4\% to 3.5\% of judgements depending on
+the term, but across annotators the rate ranges from 1\% to 20\%---the single
+largest source of disagreement we observed. Those cases are excluded from scoring
 but retained in the agreement computation, because a judgement that something
 cannot be judged is itself information about the instrument. A separate
 stroke-level layer adds one record per character (220 characters) naming the most
@@ -207,7 +212,7 @@ characters were re-labelled by the same reader after blinding and shuffling.
 characters after reading the instrument. Both are reported below.
 
 The judgements are released as one long table (one row per character and term)
-rather than as the batch files they were collected in: 4,381 rows over 1,064
+rather than as the batch files they were collected in: 4,761 rows over 1,064
 characters, 15.6\% of the corpus. Coverage is deliberately uneven, ranging from
 365 characters for Ending to 688 for Linkage, and no character carries all eight
 terms; a multi-attribute user must mask per term rather than inner-join, which
@@ -252,40 +257,43 @@ probe's 0.793, and bottoms out at the second epoch; four models under 1.5 M reac
 0.803--0.825, and pseudo-label self-training helps neither teacher. Table~\ref{tab:map}
 therefore reports the probe, the conservative instrument, while the shipped scores
 come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status and confidence.
+The per-axis ordering is not uniform: the probe leads on Tilt (.717 against .630)
+and Weight (.902 against .884), so the larger model is the default, not the answer
+everywhere. We also tested whether 11-pixel strokes are the limit by splitting each
+axis into stroke-width terciles: the within-script AUC does not fall on the thin
+third (Weight .892/.780/.832, Ending .801/.813/.695), so resolution is not
+what makes the weak terms weak.
 
 \subsection{Results}
-Table~\ref{tab:map} gives the map. Three outcomes appear, and they are not
+Table~\ref{tab:map} gives the map. Four outcomes appear, and they are not
 points on a single scale.
 
 \emph{Computable and transportable}: Weight (.796 WS), Density (.715) and Spread
 (.693), each with $\Delta \le .034$. These terms mean the same thing across
 scripts and can serve as conditioning knobs.
 
-\emph{Computable only inside a script}: Linkage (.693 WS), Tilt (.623) and Turn
-(.618). All three hold up when the script is fixed and lose .17 to .26 when it is
-held out. Linkage is the clearest case, and the one the label expansion moved: 148
-additional cursive and running-script characters raised its within-script AUC by
-.12 to .693 while its leave-one-script value stayed at .519, because connectivity
-is largely what distinguishes one script from another. Turn's positive rate runs
-from 87\% in standard script to 0\% in seal script. Reporting only the
-leave-one-calligrapher protocol would have advertised .783, .739 and .804 for the
-three.
+\emph{Computable only inside a script}: Linkage (.693 WS), Turn (.618) and Tilt
+(.606), which lose .19 to .25 when the script is held out. Linkage is the clearest
+case and the one the expansion moved: 148 more cursive and running-script characters
+raised its within-script AUC by .12 while its leave-one-script value stayed at
+.519, because connectivity is largely what distinguishes one script from another.
+Turn runs from 87\% square-turned in standard script to 0\% in seal script, and
+leave-one-calligrapher alone would have advertised .798, .816 and .737.
 
-\emph{Weak}: Ending (.596) and Exposure (.582) are decodable in the sense of being
-above chance, but not at a level we would call a measurement. Exposure has the
-\emph{highest} agreement in the corpus and is among the least computable terms we
-have---the inversion in its purest form.
+\emph{Moderate}: Ending (.627 WS) gained from the expansion but still loses .12 when
+the script is held out---neither a reliable knob nor as weak as Exposure.
 
-That inversion is the paper's main negative finding. Across the seven evaluated
-terms for which both quantities exist, agreement and within-script AUC are
-related so tightly that the ranking inverts: Spearman $-1.00$, Pearson $-0.96$,
-$n=7$. We do not claim a law from seven terms measured on 80 double-labelled items,
-but a perfect rank inversion is enough to reject the
-assumption that inter-annotator agreement can stand in for computability. The
-two quantities measure different things: a reader can agree on whether a stroke
-is pointed because the answer is locally inspectable and conventional, whereas
-decoding it from an 11-pixel stroke tip through a 32-d bottleneck requires the
-signal to survive compression, and often it does not.
+\emph{Weak}: Exposure (.582 WS) is decodable in the sense of being above chance,
+but not at a level we would call a measurement---and it has the \emph{highest}
+agreement in the corpus.
+
+That inversion is the paper's main negative finding. Across the seven terms with
+both quantities, the rankings nearly invert (Spearman $-0.96$, Pearson $-0.94$,
+$n=7$). We do not claim a law from seven terms and 80 double-labelled items, but a
+near-complete inversion rejects the assumption that agreement can stand in for
+computability. The two measure different things: a reader can say whether a tip is
+pointed because the answer is locally inspectable, whereas decoding it through a
+32-d bottleneck requires the signal to survive compression, and often it does not.
 
 \begin{table*}[t]
 \centering
@@ -295,14 +303,14 @@ signal to survive compression, and often it does not.
 \toprule
 Attribute & $n$ & AC1 & LOCO & LOSO & WS & $\Delta$ & Reading \\
 \midrule
-Weight   & 527 & .515 & .911 & .891 & \textbf{.796} & .020 & computable \\
+Weight   & 558 & .515 & .913 & .882 & \textbf{.796} & .031 & computable \\
 Density  & 493 & .582 & .822 & .806 & \textbf{.715} & .016 & computable \\
 Spread   & 673 & .640 & .758 & .724 & \textbf{.693} & .034 & computable \\
-Linkage  & 688 & .696 & .783 & .519 & .693 & .264 & within script only \\
-Tilt     & 533 & .714 & .739 & .553 & .623 & .186 & within script only \\
-Turn     & 540 & .759 & .804 & .638 & .618 & .166 & within script only \\
-Ending   & 365 & --   & .795 & .669 & .596 & .126 & weak \\
-Exposure & 562 & .848 & .780 & .709 & .582 & .071 & weak \\
+Linkage  & 758 & .696 & .798 & .546 & .693 & .252 & within script only \\
+Turn     & 580 & .759 & .816 & .623 & .618 & .193 & within script only \\
+Tilt     & 598 & .714 & .737 & .539 & .606 & .198 & within script only \\
+Ending   & 461 & --   & .721 & .602 & .627 & .119 & moderate \\
+Exposure & 640 & .848 & .805 & .721 & .582 & .084 & weak \\
 Form     & 492 & .460 & --   & --   & --   & --   & label abandoned \\
 Staccato & 220 & .300 & --   & --   & --   & --   & retired \\
 \bottomrule
@@ -311,10 +319,9 @@ Staccato & 220 & .300 & --   & --   & --   & --   & retired \\
 that term (undecidable cases excluded). LOCO/LOSO/WS are AUCs
 under leave-one-calligrapher, leave-one-script and within-script protocols
 (orientation-corrected, Sec.~\ref{sec:computable}); $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates script dependence.
-AC1 is the most recent two-reader measurement on 80 double-labelled
-characters under the final wording of each instrument; it is absent for Ending,
-which was annotated after the double-labelled probe closed. Form is measured
-directly as a winsorised width/height ratio, so probe AUCs do not apply to it.}
+AC1 is the latest two-reader measurement on 80 double-labelled characters under the
+final wording of each instrument, absent for Ending (annotated after that probe
+closed). Form is measured directly, so probe AUCs do not apply.}
 \label{tab:map}
 \end{table*}
 
@@ -329,9 +336,8 @@ Staccato was annotated in three rounds with two revisions of the boundary rule.
 The final round reached only AC1 .300 (raw 65.0\%, kappa .303), the lowest in the
 corpus, and the label was uncorrelated with measured stroke-width variation. We
 retire it as a quantitative label and keep the annotations as a descriptive field,
-so that the negative evidence stays inspectable. The general lesson: three rounds
-of annotation effort did not move an unreliable term, which is what one would
-expect if the term denotes something readers cannot localise.
+so that the negative evidence stays inspectable. Three rounds did not move a term
+readers cannot localise.
 
 \paragraph{Ending: a replacement term that worked immediately.}
 Staccato was replaced by Ending (returned versus pointed tip), a boundary a reader
@@ -346,20 +352,14 @@ Form was annotated in three classes (square, elongated, flat). Square is the
 unmarked category and absorbed 79\% of judgements (390/495); agreement was 61.2\%
 raw, AC1 .460. We concluded the three-way task was not a judgement at all and
 replaced it with direct measurement: a width/height ratio, winsorised at the 1st
-and 99th percentile because the raw distribution carries 28 outliers reaching 10.18
-against a median of 0.93. Users get a number instead of a dubious class.
+and 99th percentile because the raw distribution carries 28 outliers (max 10.18,
+median 0.93). Users get a number instead of a dubious class.
 
 \paragraph{Exposure: one rule, 0.30 of AC1.}
 Exposure began at AC1 .545. Adding a single tie-breaking rule---judge the longest
 stroke, not the average impression---raised it to .848. We record the size of this
 jump because instrument revisions are usually described as housekeeping while they
 are, in fact, the main lever.
-
-\paragraph{A count that was wrong.}
-Ending was first reported with 356 rows, which was the arithmetic sum of two label
-batches before removing undecidable cases and duplicates. The true unique count is
-346. We keep the correction visible in the release because a resource whose sample
-sizes are informal cannot be audited.
 
 \section{Ethical Use of Data}
 \label{sec:ethics}
