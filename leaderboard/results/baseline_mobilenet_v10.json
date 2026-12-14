@@ -1,0 +1,61 @@
+{
+ "name": "baseline_mobilenet_v10",
+ "axes": {
+  "Turn": {
+   "n": 580,
+   "auc_all": 0.9339354153227336,
+   "auc_test": 0.8813559322033898,
+   "test_within_script": 0.7,
+   "within_script": 0.8807847053076605
+  },
+  "Weight": {
+   "n": 558,
+   "auc_all": 0.9587620981199243,
+   "auc_test": 0.8970149253731343,
+   "test_within_script": 0.8229166666666666,
+   "within_script": 0.9566120188523854
+  },
+  "Linkage": {
+   "n": 758,
+   "auc_all": 0.9408627276436334,
+   "auc_test": 0.8429584599797366,
+   "test_within_script": 0.5259259259259259,
+   "within_script": 0.8141119366643342
+  },
+  "Density": {
+   "n": 493,
+   "auc_all": 0.9317266067266067,
+   "auc_test": 0.8055853920515574,
+   "test_within_script": 0.8218243819266836,
+   "within_script": 0.9251402887420985
+  },
+  "Exposure": {
+   "n": 640,
+   "auc_all": 0.8741753899256439,
+   "auc_test": 0.9058641975308642,
+   "test_within_script": NaN,
+   "within_script": 0.7770881608404436
+  },
+  "Tilt": {
+   "n": 598,
+   "auc_all": 0.8896272940415555,
+   "auc_test": 0.6113636363636363,
+   "test_within_script": 0.6978021978021978,
+   "within_script": 0.8381208122433493
+  },
+  "Spread": {
+   "n": 673,
+   "auc_all": 0.908601807549176,
+   "auc_test": 0.6776119402985075,
+   "test_within_script": 0.7159693956298371,
+   "within_script": 0.9053233962955112
+  },
+  "Ending": {
+   "n": 461,
+   "auc_all": 0.8265498652291106,
+   "auc_test": 0.8189102564102564,
+   "test_within_script": NaN,
+   "within_script": 0.7792224669610841
+  }
+ }
+}

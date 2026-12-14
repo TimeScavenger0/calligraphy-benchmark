@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>CalligraphyBench 榜单</title>
+<style>
+ body{font-family:"Microsoft YaHei",system-ui,sans-serif;margin:0;background:#faf9f7;color:#222}
+ .wrap{max-width:900px;margin:0 auto;padding:34px 24px}
+ h1{font-size:22px;margin:0 0 8px} .sub{color:#777;font-size:13px;line-height:1.8;margin-bottom:22px}
+ table{border-collapse:collapse;background:#fff;width:100%%;font-size:14px}
+ th,td{border:1px solid #e5e1da;padding:8px 10px;text-align:center}
+ thead th{background:#f3f0ea} td:first-child,th:first-child{text-align:left}
+ .cn{color:#999;font-size:11px;font-weight:400}
+ code{background:#f3f0ea;padding:1px 5px;border-radius:3px;font-size:12px}
+ pre{background:#fff;border:1px solid #e5e1da;border-radius:8px;padding:14px;overflow:auto;font-size:12px}
+ h2{font-size:16px;margin-top:30px}
+</style></head><body><div class="wrap">
+<h1>CalligraphyBench：谁的特征更能解码书法用词</h1>
+<div class="sub">固定划分（39 / 5 / 5 位书家，5,296 / 715 / 807 字），只在未见书家上评分。
+提交的是一份逐字分值表，不是模型；评测脚本 <code>code/score_submission.py</code> 纯 numpy，几秒出结果。</div>
+<h2>未见书家上的 AUC（分书体加权为主，合并值作参照）</h2>
+<table><thead><tr><th>轴</th><th>baseline_mobilenet_v10</th></tr></thead><tbody><tr><th>Turn<br><span class='cn'>折转</span></th><td>0.700<span class='cn'>合并 0.881</span></td></tr><tr><th>Weight<br><span class='cn'>轻重</span></th><td>0.823<span class='cn'>合并 0.897</span></td></tr><tr><th>Linkage<br><span class='cn'>连绵</span></th><td>0.526<span class='cn'>合并 0.843</span></td></tr><tr><th>Density<br><span class='cn'>疏密</span></th><td>0.822<span class='cn'>合并 0.806</span></td></tr><tr><th>Exposure<br><span class='cn'>藏露</span></th><td>—<span class='cn'>合并 0.906</span></td></tr><tr><th>Tilt<br><span class='cn'>欹正</span></th><td>0.698<span class='cn'>合并 0.611</span></td></tr><tr><th>Spread<br><span class='cn'>收放</span></th><td>0.716<span class='cn'>合并 0.678</span></td></tr><tr><th>Ending<br><span class='cn'>收笔</span></th><td>—<span class='cn'>合并 0.819</span></td></tr></tbody></table>
+<h2>怎么提交</h2>
+<div class="sub">准备一个 CSV，两列 <code>work_id</code>、<code>file</code>，其后每列一个轴（Turn/Weight/…/Ending），值越大越像正例。覆盖不到的字留空即可。</div>
+<pre>python code/score_submission.py --scores my_scores.csv --name my-model</pre>
+<div class="sub">结果写进 <code>leaderboard/results/&lt;name&gt;.json</code>，提 PR 即可上榜。评估协议与论文表 1 一致：轴内 AUC，方向校正，只在 test_unseen 的标注字上计算。样本量小（每轴 60–100），差 0.03 以内视为持平。合并值会把"认出书体"算成能力，所以用分书体加权值作主指标；某条轴在测试集里分书体后正负例不足时留空。</div>
+</div></body></html>

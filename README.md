@@ -29,6 +29,17 @@
 python code/build_demo.py   # 重新生成 demo/index.html
 ```
 
+## 榜单
+
+`leaderboard/index.html` 是固定划分上的公开榜单：在任何模型上算出 6,818 个字的逐轴分值，跑一条命令即可对比。
+
+```
+python code/score_submission.py --scores my_scores.csv --name my-model
+python code/build_leaderboard.py
+```
+
+主指标是**分书体加权**的未见书家 AUC（合并值会把"认出书体"算成能力）。当前基线是发布用的 MobileNetV3-small。
+
 ## 数据
 
 每个文件的行数、列数与注意事项见 [DATA_INDEX.md](DATA_INDEX.md)；下文只讲结构。
