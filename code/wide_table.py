@@ -16,6 +16,11 @@ DATA = os.path.join(HERE, "..", "data")
 AXES = ["折转", "轻重", "连绵", "疏密", "藏露", "欹正", "收放", "收笔"]
 EN = {"折转": "Turn", "轻重": "Weight", "连绵": "Linkage", "疏密": "Density",
       "藏露": "Exposure", "欹正": "Tilt", "收放": "Spread", "收笔": "Ending"}
+VAL = {"方折": "square", "圆转": "round", "厚重": "heavy", "轻灵": "light",
+       "连绵": "connected", "断笔": "broken", "紧密": "compact", "疏朗": "sparse",
+       "藏锋": "concealed", "露锋": "exposed", "欹侧": "slanted", "平正": "upright",
+       "外拓": "outward", "内敛": "inward", "出锋": "pointed", "回锋": "returned",
+       "人工": "human", "模型": "model", "公式": "formula"}
 
 
 def main():
@@ -44,7 +49,7 @@ def main():
     for d in sorted(per.values(), key=lambda x: (x["work_id"], x["file"])):
         row = {}
         for ax in AXES:
-            row[EN[ax]] = d.get(ax, "")
+            row[EN[ax]] = VAL.get(d.get(ax, ""), d.get(ax, ""))
             row[EN[ax] + "_y"] = d.get(ax + "_y", "")
             row[EN[ax] + "_source"] = d.get(ax + "_source", "")
         for c in cols[:6]:
