@@ -17,21 +17,22 @@
       "desc": "方折 vs 圆转",
       "positive": "方折",
       "raw_source": "axes_labels.csv",
-      "n": 540,
-      "n_pos": 217,
-      "n_neg": 323,
+      "n": 580,
+      "n_pos": 219,
+      "n_neg": 361,
       "values": {
-        "方折": 217,
-        "圆转": 323
+        "方折": 219,
+        "圆转": 361
       },
       "by_split": {
-        "train": 409,
-        "val": 54,
-        "test_unseen": 77
+        "train": 423,
+        "val": 73,
+        "test_unseen": 84
       },
       "sources": {
         "base:axes_labels.csv": 524,
-        "expansion:round1": 16
+        "expansion:round1": 16,
+        "expansion:round5": 40
       }
     },
     {
@@ -39,20 +40,21 @@
       "desc": "厚重 vs 轻灵",
       "positive": "厚重",
       "raw_source": "axes_labels.csv",
-      "n": 527,
-      "n_pos": 326,
-      "n_neg": 201,
+      "n": 558,
+      "n_pos": 356,
+      "n_neg": 202,
       "values": {
-        "轻灵": 201,
-        "厚重": 326
+        "轻灵": 202,
+        "厚重": 356
       },
       "by_split": {
-        "train": 399,
-        "val": 51,
-        "test_unseen": 77
+        "train": 416,
+        "val": 55,
+        "test_unseen": 87
       },
       "sources": {
-        "base:axes_labels.csv": 527
+        "base:axes_labels.csv": 527,
+        "expansion:round5": 31
       }
     },
     {
@@ -60,19 +62,20 @@
       "desc": "连绵 vs 断笔",
       "positive": "连绵",
       "raw_source": "axes_labels.csv",
-      "n": 688,
-      "n_pos": 283,
-      "n_neg": 405,
+      "n": 758,
+      "n_pos": 285,
+      "n_neg": 473,
       "values": {
-        "断笔": 405,
-        "连绵": 283
+        "断笔": 473,
+        "连绵": 285
       },
       "by_split": {
-        "train": 514,
-        "val": 72,
-        "test_unseen": 102
+        "train": 565,
+        "val": 78,
+        "test_unseen": 115
       },
       "sources": {
+        "expansion:round5": 70,
         "base:axes_labels.csv": 540,
         "expansion:round2": 69,
         "expansion:round3": 69,
@@ -105,21 +108,22 @@
       "desc": "藏锋 vs 露锋",
       "positive": "藏锋",
       "raw_source": "axes_labels6.csv",
-      "n": 562,
-      "n_pos": 445,
-      "n_neg": 117,
+      "n": 640,
+      "n_pos": 521,
+      "n_neg": 119,
       "values": {
-        "藏锋": 445,
-        "露锋": 117
+        "藏锋": 521,
+        "露锋": 119
       },
       "by_split": {
-        "train": 438,
-        "val": 50,
-        "test_unseen": 74
+        "train": 475,
+        "val": 76,
+        "test_unseen": 89
       },
       "sources": {
         "base:axes_labels6.csv": 492,
         "round4:targeted": 60,
+        "expansion:round5": 78,
         "expansion:round1": 10
       }
     },
@@ -128,22 +132,23 @@
       "desc": "欹侧 vs 平正",
       "positive": "欹侧",
       "raw_source": "form_labels.csv",
-      "n": 533,
-      "n_pos": 127,
-      "n_neg": 406,
+      "n": 598,
+      "n_pos": 133,
+      "n_neg": 465,
       "values": {
-        "平正": 406,
-        "欹侧": 127
+        "平正": 465,
+        "欹侧": 133
       },
       "by_split": {
-        "train": 410,
-        "val": 50,
-        "test_unseen": 73
+        "train": 438,
+        "val": 69,
+        "test_unseen": 91
       },
       "sources": {
         "round4:recheck_qizheng_172_result.csv": 172,
         "round4:precheck_qizheng_result.csv": 20,
         "base:form_labels.csv": 321,
+        "expansion:round5": 65,
         "expansion:round1": 20
       }
     },
@@ -176,20 +181,21 @@
       "desc": "出锋 vs 回锋",
       "positive": "出锋",
       "raw_source": "end_axis_346.csv",
-      "n": 365,
-      "n_pos": 64,
-      "n_neg": 301,
+      "n": 461,
+      "n_pos": 90,
+      "n_neg": 371,
       "values": {
-        "回锋": 301,
-        "出锋": 64
+        "回锋": 371,
+        "出锋": 90
       },
       "by_split": {
-        "train": 265,
-        "val": 39,
-        "test_unseen": 61
+        "train": 320,
+        "val": 55,
+        "test_unseen": 86
       },
       "sources": {
         "base:end_axis_346.csv": 346,
+        "expansion:round5": 96,
         "expansion:round1": 19
       }
     }
