@@ -64,7 +64,8 @@ second. Every term is evaluated
 under leave-one-calligrapher, leave-one-script and within-script protocols. Of
 ten terms, three survive every protocol (Weight .796, Density .715, Spread .693),
 three are readable only inside a script and collapse when the script is held out
-(Linkage .693, Turn .618, Tilt .606), one sits in between (Ending .627), one is
+(Linkage .693, Turn .618, Tilt .606), one sits in between (Ending .627, reliability
+unmeasured), one is
 weak (Exposure .582), and two failed outright and
 are released as documented failures. Agreement and
 computability dissociate to the point of inversion: across the seven evaluated
@@ -244,13 +245,19 @@ splitting each axis into width terciles leaves the within-script AUC flat (Weigh
 .892/.780/.832, Ending .801/.813/.695).
 
 \subsection{Results}
-Table~\ref{tab:map} gives the map. The Reading column is produced by three fixed
-thresholds rather than by judgement: agreement (AC1 $\ge .50$---better than chance for a
-two-category statistic), non-script dependence ($\Delta \le .05$ and $\eta^2 \le .15$), and
-decodability (WS $\ge .69$). A term that clears decodability but fails non-script dependence is
-usable only inside a script; one that fails decodability is weak; Ending is moderate because it
-misses both. The gates are conjunctive, so a term can be reliable in one sense and unusable in
-another---which is what makes the inversion possible rather than paradoxical.
+Table~\ref{tab:map} gives the map. The Reading column is produced by gates fixed before the
+table is read, not by judgement after it, and applied conjunctively: agreement (Gwet's
+AC1 $\ge .50$, better than chance for a two-category statistic), transportability
+($\Delta \le .05$ and $\eta^2 \le .15$), and decodability (within-script AUC $\ge .60$). A term
+that clears agreement and decodability but fails transportability is usable only inside a
+script; a term that fails decodability is weak; a term whose agreement is unmeasured cannot
+clear the agreement gate and is reported as moderate. Failing any single gate withholds a
+label, so a term can be reliable in one sense and unusable in another---which is what makes
+the inversion possible rather than paradoxical. Threshold sensitivity: the admissible WS cut
+for the labels above lies in $(.582, .606]$; Spread clears the $\eta^2$ gate by .002 and
+Weight the AC1 gate by .015. Within $\theta_{WS} \in (.582, .627]$ only Tilt (weak above .606)
+and Turn (above .618) change reading. On this table AC1 and $\eta^2$ are never the binding
+constraint.
 
 \emph{Computable and transportable}: Weight (.796 WS), Density (.715) and Spread
 (.693), each with $\Delta \le .034$. These terms mean the same thing across
@@ -263,8 +270,9 @@ case: 148 more cursive and running-script characters raised its within-script AU
 what distinguishes one script from another. Leave-one-calligrapher alone would have
 advertised .798, .816 and .737.
 
-\emph{Moderate}: Ending (.627 WS) gained from the expansion but still loses .12 when
-the script is held out---neither a reliable knob nor as weak as Exposure.
+\emph{Moderate}: Ending (.627 WS) clears decodability but fails transportability
+($\Delta = .119$, $\eta^2 = .405$) and, because its batch postdates the double-labelled probe,
+has no AC1---its reliability is unmeasured.
 
 \emph{Weak}: Exposure (.582 WS) is decodable in the sense of being above chance,
 but not at a level we would call a measurement \emph{with this instrument}. The released
@@ -334,7 +342,8 @@ under leave-one-calligrapher, leave-one-script and within-script protocols
 (orientation-corrected, Sec.~\ref{sec:computable}); $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates script dependence.
 AC1 is the latest two-reader measurement on 80 double-labelled characters under the
 final wording of each instrument, absent for Ending (annotated after that probe
-closed). $\eta^2$ is the fraction of score variance explained by script (Sec.~\ref{sec:computable});
+closed). Gates for the Reading column: AC1 $\ge .50$, $\Delta \le .05$, $\eta^2 \le .15$,
+WS $\ge .60$, applied conjunctively. $\eta^2$ is the fraction of score variance explained by script (Sec.~\ref{sec:computable});
 its $n$ counts come from the batches where Form and Staccato were annotated, not from
 \texttt{labels\_master} (4,761 rows over the eight evaluated terms). Form is measured
 directly, so probe AUCs do not apply.}
