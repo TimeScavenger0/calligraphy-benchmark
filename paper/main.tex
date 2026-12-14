@@ -118,7 +118,7 @@ third party to reproduce a label.
 (ii) Two reliability probes (blind re-annotation of 80 characters by the same reader
 and by a second reader), reported as Gwet's AC1 with bootstrap intervals.
 (iii) A three-protocol computability benchmark showing that within-script evaluation is
-mandatory: the looser protocols overstate quality by up to 0.31.
+mandatory: the looser protocols overstate quality by up to 0.22 (LOCO minus WS).
 (iv) A measurability map, attributed negative results (one term retired, one label
 replaced by measurement), and the full release: labels, per-character scores for all
 6,818 characters, splits, instrument and scripts that regenerate every number.
@@ -244,7 +244,13 @@ splitting each axis into width terciles leaves the within-script AUC flat (Weigh
 .892/.780/.832, Ending .801/.813/.695).
 
 \subsection{Results}
-Table~\ref{tab:map} gives the map: four outcomes, not points on a single scale.
+Table~\ref{tab:map} gives the map. The Reading column is produced by three fixed
+thresholds rather than by judgement: agreement (AC1 $\ge .50$---better than chance for a
+two-category statistic), non-script dependence ($\Delta \le .05$ and $\eta^2 \le .15$), and
+decodability (WS $\ge .69$). A term that clears decodability but fails non-script dependence is
+usable only inside a script; one that fails decodability is weak; Ending is moderate because it
+misses both. The gates are conjunctive, so a term can be reliable in one sense and unusable in
+another---which is what makes the inversion possible rather than paradoxical.
 
 \emph{Computable and transportable}: Weight (.796 WS), Density (.715) and Spread
 (.693), each with $\Delta \le .034$. These terms mean the same thing across
@@ -261,17 +267,20 @@ advertised .798, .816 and .737.
 the script is held out---neither a reliable knob nor as weak as Exposure.
 
 \emph{Weak}: Exposure (.582 WS) is decodable in the sense of being above chance,
-but not at a level we would call a measurement on this instrument; the released model, on
-held-out calligraphers, separates Ending at .82 pooled, so what we claim is that the probe
-cannot read these terms, not that they are unreadable. Exposure has the \emph{highest}
-agreement in the corpus.
+but not at a level we would call a measurement \emph{with this instrument}. The released
+model makes the same point from the other side: on held-out calligraphers Ending reaches .82
+pooled, yet .78 within script, and Exposure's pooled .91 collapses once scripts are held
+fixed---pooled AUC rewards genre detection. What we claim is that the probe cannot read these
+terms, not that they are unreadable. Exposure has the \emph{highest} agreement in the corpus.
 
 The table is a decision procedure, not a leaderboard, and the eight terms were fixed in
 advance rather than selected; we apply no multiple-comparison correction to the between-term
 contrasts, so only the large gaps should be read as differences. Weight, Density and Spread are
-local measurements---ink mass and spacing---whose meaning does not change with genre
-(script explains .06--.09 of their variance, against .45--.54 for Linkage and Turn):
-they can serve as per-character knobs, comparable across scripts. Linkage, Turn and
+local measurements---ink mass and spacing. Script explains .06--.15 of their score
+variance, against .45--.54 for Linkage and Turn, and their ranking survives a script change
+($\Delta \le .034$). Spread is the informative case: $\eta^2=.148$ is far above Weight's .088,
+yet its $\Delta$ is only .034---the score shifts with the script, but the ordering inside each
+script is preserved. They can serve as per-character knobs, comparable across scripts. Linkage, Turn and
 Tilt are locally visible too, but index the genre itself (87\% against 0\%, $\Delta
 \ge .19$): usable as context inside a known script, never compared across scripts.
 Exposure is a few pixels at the stroke terminus; we ruled out stroke width and have
@@ -325,7 +334,10 @@ under leave-one-calligrapher, leave-one-script and within-script protocols
 (orientation-corrected, Sec.~\ref{sec:computable}); $\Delta = \mathrm{LOCO} - \mathrm{LOSO}$ estimates script dependence.
 AC1 is the latest two-reader measurement on 80 double-labelled characters under the
 final wording of each instrument, absent for Ending (annotated after that probe
-closed). $\eta^2$ is the fraction of score variance explained by script (Sec.~\ref{sec:computable}). Form is measured directly, so probe AUCs do not apply.}
+closed). $\eta^2$ is the fraction of score variance explained by script (Sec.~\ref{sec:computable});
+its $n$ counts come from the batches where Form and Staccato were annotated, not from
+\texttt{labels\_master} (4,761 rows over the eight evaluated terms). Form is measured
+directly, so probe AUCs do not apply.}
 \label{tab:map}
 \end{table*}
 
@@ -386,7 +398,7 @@ provenance follows the data-statement form \cite{bender2018data} and open gaps a
 listed as documentation debt \cite{bandy2021debt}. With the two derived feature
 files, \texttt{code/eval\_axes.py} regenerates Table~\ref{tab:map} with numpy alone.
 The roadmap names what is missing: a reliability probe for Ending, a categorical
-Form instrument if one is wanted, a masking helper for the long table, and tighter
+Form instrument if one is wanted, a merge helper joining the 256-character core to the long table, and tighter
 stroke-level criteria (long and square-turned track measurement; thick and thin do
 not, at 29\% and 17\%). Changes are versioned, never silent.
 
