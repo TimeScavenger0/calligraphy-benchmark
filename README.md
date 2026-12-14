@@ -27,6 +27,8 @@
 |---|---|---|
 | `data/labels_master.csv` | 4,761 行 | **八轴人工标注主表**（1,312 图，含 `source` / `split`，推荐优先使用） |
 | `data/full_library_hierarchy.csv` | 6,818 行 × 35 列 | **层级表**：朝代→书家→书体→逐字九轴 + 来源 + 置信度 + `split` |
+| `data/labels_wide.csv` | 1,312 行 × 30 列 | **同一个字一行**的宽表（每轴：判词 / `_y` / `_source`），由 `code/wide_table.py` 从主表生成 |
+| `data/labels_wide.xlsx` | 同上 | 宽表的 Excel 版 |
 | `data/full_library_hierarchy.xlsx` | 同上 | Excel 版，便于肉眼查 |
 | `data/splits.csv` | 6,818 行 | 书家隔离划分（39 训练 / 5 验证 / 5 未见书家） |
 | `data/predicted_scores_6818_v10.csv` | 6,818 行 × 34 列 | **九轴全库分值（MobileNetV3-small，推荐）**，含状态与置信度 |
