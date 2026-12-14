@@ -171,9 +171,11 @@ each (median 178), across five scripts (running 2,242, cursive 1,708, standard 1
 clerical 712, seal 357). Every figure below is an average over held-out
 calligraphers, never the performance of a single hand.
 
-Intended users are three: font pipelines that need per-character style constraints;
-archives that want to index by brushwork, not only by calligrapher and date; and
-dataset builders who need a reliability report before reusing labels. Getting this
+Intended users are three: research and archival pipelines that need per-character style
+constraints; archives that want to index by brushwork, not only by calligrapher and date; and
+dataset builders who need a reliability report before reusing labels. The upstream licence is
+non-commercial, so commercial type foundries are not users of this release---reaching them
+needs a different base corpus or upstream permission (Sec.~\ref{sec:ethics}). Getting this
 wrong is concrete: script explains half of Linkage's score variance (Table~\ref{tab:map}),
 so conditioning on that score is conditioning on the genre. We did not train a
 generator, and do not claim what a decoder would make of it.
@@ -200,10 +202,9 @@ characters after reading the instrument. Both are reported below.
 
 The judgements are released as one long table (one row per character and term)
 rather than as the batch files they were collected in: 4,761 rows over 1,312
-characters, 19.2\% of the corpus. Coverage is deliberately uneven, ranging from
-365 characters for Ending to 688 for Linkage, and no character carries all eight
-terms; a multi-attribute user must mask per term rather than inner-join, which
-would collapse the table to a few hundred rows.
+characters, 19.2\% of the corpus. Coverage is uneven (461 characters for Ending against 758 for Linkage), but 256 characters
+carry all eight terms: that co-annotated core ships as a separate file, so a multi-attribute
+user who inner-joins lands on it rather than on an empty table.
 
 \subsection{Splits}
 The split is calligrapher-isolated, with no overlap: 39 calligraphers (5,296
@@ -237,8 +238,8 @@ split show that capacity, not depth, separates them. ResNet18 with layer4 unfroz
 (8.4 M trainable for 810 images) reaches 0.782 and bottoms out at epoch two; four
 models under 1.5 M reach 0.803--0.825. Table~\ref{tab:map} reports the probe, while
 the shipped scores come from a 0.98 M MobileNetV3 (mean 0.813) with per-axis status
-and confidence---a default, not the answer everywhere: the probe leads on Tilt (.717
-against .630) and Weight (.902 against .884). Stroke width is not the limit either:
+and confidence---a default, not the answer everywhere: the probe leads on Tilt (.717 against .630) and Weight (.902 against .884). Both score sets ship,
+and the index names which one reproduces which table. Stroke width is not the limit either:
 splitting each axis into width terciles leaves the within-script AUC flat (Weight
 .892/.780/.832, Ending .801/.813/.695).
 
@@ -287,8 +288,9 @@ inversion---the terms readers agree on are the ones the probe cannot read.}
 
 That inversion is the paper's main negative finding. Across the seven terms with
 both quantities, the rankings nearly invert (Spearman $-0.96$, Pearson $-0.94$,
-$n=7$). We do not claim a law from seven terms and 80 double-labelled items, but a
-near-complete inversion rejects the assumption that agreement can stand in for
+$n=7$). Seven terms is a small sample, so we test rather than assert: an exact permutation test over
+all 5,040 orderings gives $p=.002$, and 19 of the 21 pairs point the opposite way (sign test
+$p=10^{-4}$). A near-complete inversion rejects the assumption that agreement can stand in for
 computability. The two measure different things: a reader can say whether a tip is
 pointed because the answer is locally inspectable, whereas decoding it through a
 32-d bottleneck requires the signal to survive compression, and often it does not.
@@ -349,7 +351,9 @@ instrument revisions look like housekeeping and are in fact the main lever.
 instrument ship under the same terms, code under MIT, with attribution to HCSU
 stated as a condition of use. We read the upstream dataset card rather than assuming
 it, which is what makes redistributing the annotated crops permissible; the full
-6,818-image corpus is deliberately not mirrored.
+6,818-image corpus is deliberately not mirrored. Because the licence is non-commercial,
+the release cannot serve commercial type foundries: a commercial deployment would need a
+differently licensed base corpus, and we state that rather than implying wider use.
 
 \paragraph{People.}
 No human-subject data, no faces, no living individuals: the subjects are historical

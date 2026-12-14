@@ -21,6 +21,14 @@
 
 ---
 
+## 在线演示
+
+`demo/index.html` 是单文件演示：输入一个字，返回九轴分值、模型状态，以及该词能否跨书体当条件用（可当旋钮 / 仅书体内 / 不建议）。数据内嵌，双击即可打开；也可以直接放到 GitHub Pages。
+
+```
+python code/build_demo.py   # 重新生成 demo/index.html
+```
+
 ## 数据
 
 每个文件的行数、列数与注意事项见 [DATA_INDEX.md](DATA_INDEX.md)；下文只讲结构。
