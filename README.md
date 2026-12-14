@@ -25,21 +25,27 @@
 
 | 文件 | 规模 | 内容 |
 |---|---|---|
-| `data/axes_labels.csv` | 544 行 | 折转、轻重、连绵 |
-| `data/axes_labels6.csv` | 496 行 | 疏密、藏露 |
-| `data/form_labels.csv` | 496 行 | 字形、欹正、收放 |
-| `data/end_axis_346.csv` | 346 行 | 收笔（正例「出锋」60 张） |
 | `data/labels_master.csv` | 4,761 行 | **八轴人工标注主表**（1,312 图，含 `source` / `split`，推荐优先使用） |
-| `data/full_library_hierarchy.csv` | 6,818 行 | **层级表**：朝代→书家→书体→逐字九轴 + 来源 + 置信度 |
-| `data/full_library_hierarchy.xlsx` | 6,818 行 | 同上，Excel 版 |
+| `data/full_library_hierarchy.csv` | 6,818 行 × 35 列 | **层级表**：朝代→书家→书体→逐字九轴 + 来源 + 置信度 + `split` |
+| `data/full_library_hierarchy.xlsx` | 同上 | Excel 版，便于肉眼查 |
+| `data/splits.csv` | 6,818 行 | 书家隔离划分（39 训练 / 5 验证 / 5 未见书家） |
+| `data/predicted_scores_6818_v10.csv` | 6,818 行 × 34 列 | **九轴全库分值（MobileNetV3-small，推荐）**，含状态与置信度 |
+| `data/predicted_scores_6818_v9.csv` | 6,818 行 × 34 列 | 同上，线性探针版，存档 |
+| `data/eval_axes.csv` | 8 行 | 三协议 AUC，论文表 1 的唯一来源 |
+| `data/ac1_ci.csv` | 9 行 | 两人一致性 AC1 与自助法区间 |
+| `data/script_composition.csv` | 155 行 | 每条轴的书体成分、lift 与 η² |
+| `data/codebook.json` | — | 每条轴的正例定义与计数，可程序读 |
+| `data/undecidable_log.csv` | 23 行 | 按了「难辨」的条目，不进主表 |
+| `data/axes_labels.csv` | 544 行 | 原始批次：折转、轻重、连绵 |
+| `data/axes_labels6.csv` | 496 行 | 原始批次：疏密、藏露 |
+| `data/form_labels.csv` | 496 行 | 原始批次：字形、欹正、收放 |
+| `data/end_axis_346.csv` | 346 行 | 原始批次：收笔 |
+| `data/expansion_labels_400.csv` | 400 行 | 原始批次：主动学习扩充 |
+| `data/relabel_blind_80.csv` | 80 行 | 原始批次：同一人盲重标 |
 | `data/stroke_level_220.csv` | 220 行 | 笔画级：该字最突出的一笔及其类型 |
-| `data/relabel_blind_80.csv` | 80 行 | 同一人隐去书家书体后的重标 |
-| `data/expansion_labels_400.csv` | 400 行 | 三轮主动学习扩充标注（详见下文） |
-| `data/splits.csv` | 6,818 行 | 训练/验证/未见书家 三方划分 |
-| `data/predicted_scores_6818_v9.csv` | 6,818 行 | 九轴全库预测值（线性探针版） |
-| `data/predicted_scores_6818_v10.csv` | 6,818 行 | **九轴全库预测值（MobileNetV3-small 版，推荐）** |
-| `data/v9_eval.csv` | 8 行 | 扩充后三协议评估（**早于 round4 那批标注，n 与主表不同**） |
-| `data/eval_axes.csv` | 8 行 | 以 `labels_master` 为准重算的三协议评估，论文表 1 用这一份 |
+| `data/expansion_plan.csv` | 400 行 | 下一轮扩量的任务清单 |
+| `data/double_annot_plan.csv` | 120 行 | 双标任务清单 |
+| `archive/v9_eval.csv` | 8 行 | **过期口径**，只作历史对照，勿用作数据源 |
 
 **四个 `*_labels*.csv` 是最初分批标注的原始记录**，保留只为留痕；做任何建模请用 `labels_master.csv`——它是合并、去重、补齐 `split` 与 `y` 之后的长表，1,312 图、4,761 条。两者不要混用，否则样本量对不上。
 
