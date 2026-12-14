@@ -1,4 +1,4 @@
-﻿work_id,file,calligrapher,script,carrier,split,折转,折转_y,折转_source,轻重,轻重_y,轻重_source,连绵,连绵_y,连绵_source,疏密,疏密_y,疏密_source,藏露,藏露_y,藏露_source,欹正,欹正_y,欹正_source,收放,收放_y,收放_source,收笔,收笔_y,收笔_source
+﻿work_id,file,calligrapher,script,carrier,split,Turn,Turn_y,Turn_source,Weight,Weight_y,Weight_source,Linkage,Linkage_y,Linkage_source,Density,Density_y,Density_source,Exposure,Exposure_y,Exposure_source,Tilt,Tilt_y,Tilt_source,Spread,Spread_y,Spread_source,Ending,Ending_y,Ending_source
 于右任-楷,㦲.png,于右任,楷书,碑,train,,,,,,,断笔,0,expansion:round5,,,,,,,,,,,,,,,
 于右任-楷,劉.png,于右任,楷书,碑,train,方折,1,base:axes_labels.csv,轻灵,0,base:axes_labels.csv,断笔,0,base:axes_labels.csv,,,,,,,,,,,,,,,
 于右任-楷,劑.png,于右任,楷书,碑,train,,,,,,,断笔,0,expansion:round5,,,,,,,,,,,,,,,

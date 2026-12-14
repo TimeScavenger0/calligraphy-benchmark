@@ -1,4 +1,4 @@
-﻿dynasty,calligrapher,script,work_id,carrier,quality,file,折转,折转_来源,折转_置信度,轻重,轻重_来源,轻重_置信度,连绵,连绵_来源,连绵_置信度,疏密,疏密_来源,疏密_置信度,藏露,藏露_来源,藏露_置信度,欹正,欹正_来源,欹正_置信度,收放,收放_来源,收放_置信度,收笔,收笔_来源,收笔_置信度,字形,字形_来源,字形_置信度,split
+﻿dynasty,calligrapher,script,work_id,carrier,quality,file,Turn,Turn_source,Turn_confidence,Weight,Weight_source,Weight_confidence,Linkage,Linkage_source,Linkage_confidence,Density,Density_source,Density_confidence,Exposure,Exposure_source,Exposure_confidence,Tilt,Tilt_source,Tilt_confidence,Spread,Spread_source,Spread_confidence,Ending,Ending_source,Ending_confidence,Form,Form_source,Form_confidence,split
 宋代,蔡襄,行书,蔡襄-行,帖,clear,登.png,0.4377,模型,0.1246,0.1932,模型,0.6136,0.5133,模型,0.0266,0.3756,模型,0.2488,露锋,人工,,0.6318,模型,0.2636,0.5862,模型,0.1724,0.6085,模型,0.217,0.204,公式,1.0,test_unseen
 宋代,蔡襄,行书,蔡襄-行,帖,blurry,别.png,0.0685,模型,0.863,0.9654,模型,0.9308,0.7801,模型,0.5602,0.7403,模型,0.4806,0.2734,模型,0.4532,0.8191,模型,0.6382,0.4272,模型,0.1456,0.8605,模型,0.721,0.5069,公式,1.0,test_unseen
 宋代,蔡襄,行书,蔡襄-行,帖,blurry,並.png,0.5665,模型,0.133,0.662,模型,0.324,0.8833,模型,0.7666,0.6061,模型,0.2122,0.1578,模型,0.6844,0.7739,模型,0.5478,0.4389,模型,0.1222,0.4546,模型,0.0908,-0.9435,公式,1.0,test_unseen

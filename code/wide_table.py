@@ -14,6 +14,8 @@ import argparse, csv, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 AXES = ["折转", "轻重", "连绵", "疏密", "藏露", "欹正", "收放", "收笔"]
+EN = {"折转": "Turn", "轻重": "Weight", "连绵": "Linkage", "疏密": "Density",
+      "藏露": "Exposure", "欹正": "Tilt", "收放": "Spread", "收笔": "Ending"}
 
 
 def main():
@@ -36,21 +38,28 @@ def main():
 
     cols = ["work_id", "file", "calligrapher", "script", "carrier", "split"]
     for ax in AXES:
-        cols += [ax, ax + "_y", ax + "_source"]
+        cols += [EN[ax], EN[ax] + "_y", EN[ax] + "_source"]
 
     out = []
     for d in sorted(per.values(), key=lambda x: (x["work_id"], x["file"])):
-        out.append({c: d.get(c, "") for c in cols})
+        row = {}
+        for ax in AXES:
+            row[EN[ax]] = d.get(ax, "")
+            row[EN[ax] + "_y"] = d.get(ax + "_y", "")
+            row[EN[ax] + "_source"] = d.get(ax + "_source", "")
+        for c in cols[:6]:
+            row[c] = d.get(c, "")
+        out.append(row)
 
     p = os.path.join(DATA, "labels_wide.csv")
     with open(p, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader(); w.writerows(out)
-    filled = {ax: sum(1 for r in out if r[ax] != "") for ax in AXES}
+    filled = {EN[ax]: sum(1 for r in out if r[EN[ax]] != "") for ax in AXES}
     print("宽表 %s：%d 行 × %d 列" % (p, len(out), len(cols)))
     print("  每轴有标注的字数:", filled)
-    print("  八轴齐全:", sum(1 for r in out if all(r[ax] for ax in AXES)))
-    print("  只标一轴:", sum(1 for r in out if sum(1 for ax in AXES if r[ax]) == 1))
+    print("  八轴齐全:", sum(1 for r in out if all(r[EN[ax]] for ax in AXES)))
+    print("  只标一轴:", sum(1 for r in out if sum(1 for ax in AXES if r[EN[ax]]) == 1))
 
     if a.xlsx:
         from openpyxl import Workbook
