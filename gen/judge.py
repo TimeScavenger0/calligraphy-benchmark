@@ -60,6 +60,7 @@ def main():
 
     for ep in range(a.epochs):
         print("epoch %2d train %.4f val %.4f" % (ep + 1, run(tr, True), run(va, False)))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     torch.save({"net": net.state_dict(), "size": size}, a.out)
     print("saved", a.out)
 

@@ -64,6 +64,7 @@ def main():
                 rec, _, _ = net(x, c, a_in)
                 v += F.mse_loss(torch.sigmoid(rec), x, reduction="sum").item()
         print("epoch %2d  train %.4f  val_mse %.5f  %.1fs" % (ep + 1, tot / len(perm), v / max(1, len(va)), time.time() - t0))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     torch.save({"net": net.state_dict(), "chars": chars, "size": size}, a.out)
     print("saved", a.out)
 
